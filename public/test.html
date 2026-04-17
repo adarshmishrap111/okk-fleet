@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetCabs - CSS Test</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .test-styles {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .status {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        .success { background: #2ecc71; color: white; }
+        .error { background: #e74c3c; color: white; }
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-styles">
+        <h1><i class="fas fa-car"></i> FleetCabs System Test</h1>
+        <p>If you can see this styled properly, CSS is working!</p>
+    </div>
+
+    <div id="css-test" class="status error">
+        <h3>CSS Status: Loading...</h3>
+        <p>Checking if external CSS file is loaded...</p>
+    </div>
+
+    <div id="js-test" class="status error">
+        <h3>JavaScript Status: Loading...</h3>
+        <p>Checking if JavaScript is working...</p>
+    </div>
+
+    <div class="status success">
+        <h3>Files Check:</h3>
+        <ul style="text-align: left;">
+            <li><strong>CSS:</strong> ./css/style.css</li>
+            <li><strong>JS:</strong> ./js/script.js</li>
+            <li><strong>Images:</strong> ./images/</li>
+            <li><strong>Font Awesome:</strong> CDN</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 2rem; text-align: center;">
+        <a href="index.html" style="background: #ff6b35; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+            Go to Main Website
+        </a>
+    </div>
+
+    <script>
+        // Test if main CSS is loaded
+        function testCSS() {
+            const testElement = document.createElement('div');
+            testElement.className = 'navbar'; // Class from main CSS
+            testElement.style.visibility = 'hidden';
+            document.body.appendChild(testElement);
+            
+            const styles = window.getComputedStyle(testElement);
+            const cssStatus = document.getElementById('css-test');
+            
+            if (styles.position === 'fixed' || styles.display === 'flex') {
+                cssStatus.className = 'status success';
+                cssStatus.innerHTML = '<h3>CSS Status: ✅ Working!</h3><p>External CSS file loaded successfully.</p>';
+            } else {
+                cssStatus.innerHTML = '<h3>CSS Status: ❌ Failed!</h3><p>External CSS file not loading. Check file path: ./css/style.css</p>';
+            }
+            
+            document.body.removeChild(testElement);
+        }
+
+        // Test JavaScript
+        function testJS() {
+            const jsStatus = document.getElementById('js-test');
+            jsStatus.className = 'status success';
+            jsStatus.innerHTML = '<h3>JavaScript Status: ✅ Working!</h3><p>JavaScript is executing properly.</p>';
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', function() {
+            testCSS();
+            testJS();
+        });
+    </script>
+</body>
+</html>

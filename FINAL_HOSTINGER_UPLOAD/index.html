@@ -1,0 +1,2233 @@
+ <!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FleetCabs - Employee Transportation Solutions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/fixes.css" rel="stylesheet">
+    <style>
+        /* Hide slider controls */
+        .fleet-controls {
+            display: none !important;
+        }
+        .fleet-btn, #fleetPrev, #fleetNext {
+            display: none !important;
+        }
+        .fleet-dots {
+            display: none !important;
+        }
+    </style>
+    <link href="css/custom.css" rel="stylesheet">
+    
+    <style>
+        /* Reset and Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { overflow-x: hidden; width: 100%; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 50%, #87CEEB 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Stylish sections with white backgrounds */
+        .services, .features, .about, .team, .testimonials {
+            background: white;
+            margin: 2rem auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            padding: 4rem 2rem;
+        }
+        
+        /* Orange headings for all sections */
+        .services h2, .features h2, .about h2, .team h2, .testimonials h2 {
+            color: #ff6b35 !important;
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo h2 {
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .nav-logo span {
+            color: #ff6b35;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: #ff6b35;
+        }
+        
+        .login-btn, .admin-btn {
+            background: #ff6b35 !important;
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn:hover, .admin-btn:hover {
+            background: #e55a2b !important;
+            transform: translateY(-2px);
+        }
+        
+        .smart-link, .vehicle-link {
+            background: linear-gradient(135deg, #ff6b35, #f7931e) !important;
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .smart-link:hover, .vehicle-link:hover {
+            background: linear-gradient(135deg, #e55a2b, #e6831a) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 50%, #87CEEB 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2rem 1rem;
+            animation: skyBlueGradientShift 10s ease-in-out infinite;
+        }
+        
+        @keyframes skyBlueGradientShift {
+            0%, 100% { background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 50%, #87CEEB 100%); }
+            25% { background: linear-gradient(135deg, #B0E0E6 0%, #87CEEB 50%, #B0E0E6 100%); }
+            50% { background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 50%, #87CEEB 100%); }
+            75% { background: linear-gradient(135deg, #B0E0E6 0%, #87CEEB 50%, #B0E0E6 100%); }
+        }
+        
+.welcome-banner {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 2rem;
+            z-index: 100;
+            padding: 20px 15px;
+            display: block;
+            position: relative;
+        }
+        
+        #welcomeText {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            border-right: 3px solid #ffd700;
+            padding-right: 10px;
+            animation: blink 1s infinite;
+            white-space: nowrap;
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-banner {
+                padding: 15px 10px;
+                margin-bottom: 1.5rem;
+            }
+            #welcomeText {
+                font-size: 1.5rem !important;
+                white-space: normal !important;
+                word-wrap: break-word;
+                display: inline-block !important;
+                padding: 5px 10px;
+                border-right: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .welcome-banner {
+                padding: 10px 8px;
+                margin-bottom: 1rem;
+            }
+            #welcomeText {
+                font-size: 1.1rem !important;
+                white-space: normal !important;
+                word-wrap: break-word;
+                display: inline-block !important;
+                padding: 5px 8px;
+                border-right: none;
+            }
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: #ffd700; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ff8c42 100%); }
+            25% { background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 50%, #f7931e 100%); }
+            50% { background: linear-gradient(135deg, #f7931e 0%, #ff8c42 50%, #ff6b35 100%); }
+            75% { background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #f7931e 100%); }
+        }
+        
+
+        
+/* Team Slider Styles */
+        .team-slider-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .team-slider {
+            position: relative;
+            height: auto !important;
+            min-height: 500px;
+            overflow: visible !important;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            background: white;
+            padding: 2rem 1rem;
+        }
+        
+        .team-slide {
+            position: relative;
+            width: 100%;
+            opacity: 1;
+            display: block;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .member-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 auto 1rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 6px solid #ff6b35;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+        }
+        
+        .member-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .member-role {
+            color: #ff6b35;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .member-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            max-width: 500px;
+            font-size: 1rem;
+        }
+        
+        .member-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .team-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .team-slider {
+                min-height: 400px !important;
+                padding: 1rem;
+            }
+            .member-image {
+                width: 180px !important;
+                height: 180px !important;
+            }
+            .member-info h3 {
+                font-size: 1.3rem !important;
+            }
+            .member-description {
+                font-size: 0.8rem !important;
+                padding: 0 0.5rem;
+            }
+            .member-role {
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .team-slider {
+                min-height: 380px !important;
+            }
+            .member-image {
+                width: 150px !important;
+                height: 150px !important;
+            }
+            .member-info h3 {
+                font-size: 1.1rem !important;
+            }
+        }
+
+        /* Fleet gallery styles */
+        .fleet-slider {
+            position: relative;
+            min-height: 320px;
+            max-height: 70vh;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fleet-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fleet-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            background: #000;
+        }
+
+        .fleet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fleet-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            background: linear-gradient(135deg, #eee, #fafafa);
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 1rem;
+            z-index: 1;
+        }
+
+        .fleet-slide.active { opacity: 1; }
+
+        .fleet-image {
+            width: 90%;
+            height: 90%;
+            border-radius: 12px;
+            overflow: hidden;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .fleet-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .fleet-controls { display:flex; justify-content:space-between; align-items:center; position:absolute; width:100%; top:50%; transform:translateY(-50%); padding:0 10px; pointer-events:none; }
+
+        .fleet-btn { pointer-events:all; background: rgba(255,107,53,0.9); color: #fff; border:none; padding:0.6rem 0.9rem; border-radius:8px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.18); }
+
+        .fleet-dots { display:flex; justify-content:center; gap:0.5rem; margin-top:1rem; }
+
+        .fleet-dot { width:12px; height:12px; border-radius:50%; background: rgba(0,0,0,0.15); cursor:pointer; }
+
+        .fleet-dot.active { background: #ff6b35; transform:scale(1.2); }
+        
+        .team-dot {
+            height: 15px;
+            width: 15px;
+            background-color: rgba(255, 107, 53, 0.3);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .team-dot.active, .team-dot:hover {
+            background-color: #ff6b35;
+            transform: scale(1.2);
+            box-shadow: 0 3px 10px rgba(255, 107, 53, 0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 2rem auto 0;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: #ff6b35;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            color: #ff6b35;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #ff6b35;
+            transform: translateY(-3px);
+        }
+        
+        .hero-stats {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        
+        .counter {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .stat p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Features Banner */
+        .features-banner {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            padding: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            animation: bannerGlow 4s ease-in-out infinite;
+            width: 100%;
+        }
+        
+        @keyframes bannerGlow {
+            0%, 100% { box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3); }
+            50% { box-shadow: 0 8px 40px rgba(255, 107, 53, 0.6); }
+        }
+        
+        .banner-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        
+        .banner-slider {
+            position: relative;
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .banner-slide.active {
+            opacity: 1;
+        }
+        
+        .banner-content {
+            text-align: center;
+            color: white;
+            max-width: 90%;
+            padding: 1rem;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .banner-content i {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            color: #ffd700;
+            display: block;
+        }
+        
+        .banner-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.3;
+        }
+        
+        .banner-content p {
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.4;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            margin: 0;
+            padding: 0 10px;
+        }
+        
+        .banner-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .dot {
+            height: 12px;
+            width: 12px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active, .dot:hover {
+            background-color: #ffd700;
+            transform: scale(1.2);
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 3rem 0;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #ff6b35;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .service-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .service-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem auto 0;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+        
+        .service-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            margin: 3% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .modal h2 {
+            margin-bottom: 2rem;
+            color: #ff6b35;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+        
+        .footer-section p {
+            color: #bdc3c7;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #ff6b35;
+        }
+        
+.footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+        
+        /* App Download Buttons */
+        .app-download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, #333, #555);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .app-btn:hover {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            transform: translateY(-2px);
+        }
+        
+        .app-btn i {
+            font-size: 1.4rem;
+        }
+        
+        /* Working Hours */
+        .working-hours {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #34495e;
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-item .day {
+            font-weight: 500;
+        }
+        
+        .hours-item .time {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        /* Responsive: nav + hamburger handled in css/mega-nav-layout.css + responsive-global.css */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            #welcomeText {
+                font-size: 1.5rem;
+                padding: 0 10px;
+            }
+            
+            .hero-stats {
+                position: static;
+                transform: none;
+                margin-top: 2rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .fleet-slider {
+                min-height: 250px;
+                max-height: 50vh;
+            }
+
+            .fleet-image {
+                width: 100%;
+                height: 100%;
+            }
+            
+            .fleet-image img {
+                object-fit: contain;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            #welcomeText {
+                font-size: 1.2rem !important;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+    <link href="css/enterprise-enhancements.css" rel="stylesheet">
+    <link href="css/mega-nav-layout.css" rel="stylesheet">
+    <link href="css/moveinsync-sections.css" rel="stylesheet">
+    <link href="css/page-layout.css" rel="stylesheet">
+    <link href="css/responsive-global.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation — mega menus (MoveInSync-style) -->
+    <nav class="navbar nav-mega" aria-label="Main">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" style="text-decoration:none;color:inherit;">
+                <h2>Fleet<span>Cabs</span></h2>
+            </a>
+            <ul class="nav-menu" id="mainNavMenu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link-plain">Home</a>
+                </li>
+                <li class="nav-item has-dropdown has-mega">
+                    <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">Product <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    <div class="mega-dropdown" aria-hidden="true" role="dialog" aria-label="Product menu">
+                        <div class="mega-panel">
+                            <p class="mega-label">FleetCabs Commute</p>
+                            <div class="mega-grid">
+                                <a href="#services" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-route"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Fixed Route Shuttles</h4>
+                                        <p>Optimized routes and scheduled timings for your teams.</p>
+                                    </span>
+                                </a>
+                                <a href="#services" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-home"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Home to Office</h4>
+                                        <p>Door-to-door employee transport with live tracking.</p>
+                                    </span>
+                                </a>
+                                <a href="#services" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-car"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Corporate Car Rental</h4>
+                                        <p>Premium vehicles and professional drivers on demand.</p>
+                                    </span>
+                                </a>
+                                <a href="add-vehicle.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-plus-circle"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Add Your Vehicle</h4>
+                                        <p>Partner with us and list your fleet on FleetCabs.</p>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#fleet-gallery" class="nav-link-plain">Fleet Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#clients" class="nav-link-plain">Our Clients</a>
+                </li>
+                <li class="nav-item has-dropdown has-mega">
+                    <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">Resources <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    <div class="mega-dropdown" aria-hidden="true" role="dialog" aria-label="Resources">
+                        <div class="mega-panel">
+                            <p class="mega-label">Resources</p>
+                            <div class="mega-grid">
+                                <a href="#success-stories" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-trophy"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Success Stories</h4>
+                                        <p>Case studies and outcomes from real commute programs.</p>
+                                    </span>
+                                </a>
+                                <a href="smart-features.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-lightbulb"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Smart Features</h4>
+                                        <p>IoT, safety, and tech powering our fleet operations.</p>
+                                    </span>
+                                </a>
+                                <a href="services.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-laptop-code"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Services Guide</h4>
+                                        <p>Deep dive into transportation solutions we deliver.</p>
+                                    </span>
+                                </a>
+                                <a href="leadership.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-file-alt"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Leadership &amp; Trust</h4>
+                                        <p>Who leads FleetCabs and how we work with clients.</p>
+                                    </span>
+                                </a>
+                                <a href="contact.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-newspaper"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Contact &amp; Media</h4>
+                                        <p>Partnerships, press, and general enquiries.</p>
+                                    </span>
+                                </a>
+                                <a href="#contact" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-calendar-alt"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Book / Demo</h4>
+                                        <p>Reach our team from the form below.</p>
+                                    </span>
+                                </a>
+                                <a href="smart-features.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-robot"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>AI &amp; Routing <span class="mega-badge">New</span></h4>
+                                        <p>Smarter routes, reporting, and automation.</p>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item has-dropdown has-mega">
+                    <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">About <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    <div class="mega-dropdown" aria-hidden="true" role="dialog" aria-label="About">
+                        <div class="mega-panel">
+                            <p class="mega-label">About Us</p>
+                            <div class="mega-grid">
+                                <a href="#about" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-building"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Who We Are</h4>
+                                        <p>Our story serving call centres and IT corridors.</p>
+                                    </span>
+                                </a>
+                                <a href="#team" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-users"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Leadership Team</h4>
+                                        <p>Meet the people steering FleetCabs.</p>
+                                    </span>
+                                </a>
+                                <a href="contact.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-envelope"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Contact Us</h4>
+                                        <p>Offices, phone, and WhatsApp support.</p>
+                                    </span>
+                                </a>
+                                <a href="login.html" class="mega-card">
+                                    <span class="mega-card__icon"><i class="fas fa-user-shield"></i></span>
+                                    <span class="mega-card__body">
+                                        <h4>Client Login</h4>
+                                        <p>Dashboards for admin, driver, and passenger.</p>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://wa.me/918850976680" class="nav-cta" target="_blank" rel="noopener">Request a Demo</a>
+                <a href="login.html" class="nav-ghost">Login</a>
+                <a href="add-vehicle.html" class="nav-ghost">Add Vehicle</a>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color mode">
+                    <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+                </button>
+                <div class="hamburger" role="button" tabindex="0" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <a href="https://wa.me/918850976680" class="fab-support" target="_blank" rel="noopener" title="WhatsApp support"><i class="fas fa-headset" aria-hidden="true"></i> Support</a>
+
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="welcome-banner">
+            <h2 id="welcomeText">Welcome to FleetCabs</h2>
+        </div>
+        <div class="hero-content">
+            <h1 id="heroTitle">Think Office Commute.<br>Think <span>FleetCabs</span></h1>
+            <p id="heroDescription">Safe and reliable pickup & drop services for call centers and IT companies. Simplify your employee transportation with our years of experience.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="openBookingModal()">Book Now</button>
+                <button class="btn-secondary" onclick="openDemo()">Request Demo</button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3 class="counter" data-target="150">0</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat">
+                <h3 class="counter" data-target="75">0</h3>
+                <p>Vehicles</p>
+            </div>
+            <div class="stat">
+                <h3 class="counter" data-target="15">0</h3>
+                <p>Cities</p>
+            </div>
+            <div class="stat">
+                <h3 class="counter-247">24/7</h3>
+                <p>Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust bar (MoveInSync-style logo strip) -->
+    <section class="services fc-trust-wrap" aria-label="Trusted by enterprises">
+        <div class="container">
+            <p class="fc-trust-label">Enterprises that trust us</p>
+            <div class="fc-trust-bar">
+                <div class="fc-trust-track">
+                    <span class="fc-trust-item">Global IT Majors</span>
+                    <span class="fc-trust-item">Fortune 500 GCCs</span>
+                    <span class="fc-trust-item">Leading BPOs</span>
+                    <span class="fc-trust-item">Banking &amp; BFSI</span>
+                    <span class="fc-trust-item">Manufacturing Hubs</span>
+                    <span class="fc-trust-item">Healthcare Groups</span>
+                    <span class="fc-trust-item">E‑commerce &amp; Retail</span>
+                    <span class="fc-trust-item">Global IT Majors</span>
+                    <span class="fc-trust-item">Fortune 500 GCCs</span>
+                    <span class="fc-trust-item">Leading BPOs</span>
+                    <span class="fc-trust-item">Banking &amp; BFSI</span>
+                    <span class="fc-trust-item">Manufacturing Hubs</span>
+                    <span class="fc-trust-item">Healthcare Groups</span>
+                    <span class="fc-trust-item">E‑commerce &amp; Retail</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company pitch (MoveInSync intro) -->
+    <section class="services fc-intro-block" id="why-fleetcabs">
+        <div class="container">
+            <h2>FleetCabs — Simplifying Office Commute</h2>
+            <p class="fc-lead">We understand how hard it is to run safe, on-time employee transport at scale. That is why FleetCabs blends disciplined fleet operations with live tracking, compliance-ready reporting, and routes tuned for India’s IT corridors and call-centre shifts.</p>
+            <ul class="fc-checks">
+                <li>Custom programs for your shift patterns and headcount</li>
+                <li>Transparent SLAs, female-safety workflows, and audit trails</li>
+                <li>Cost visibility across routes, vendors, and vehicle classes</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FleetCabs Fleet Gallery (dynamic auto-slider up to 20 images) -->
+    <section id="fleet-gallery" class="services">
+        <div class="container">
+            <h2>FleetCabs Fleet</h2>
+            <div class="fleet-slider" id="fleetSlider"></div>
+            <div id="fleetStatus" style="text-align:center;margin-top:12px;color:#ff6b35;font-weight:700;">Loading fleet images...</div>
+            <div class="fleet-controls">
+                <button class="fleet-btn" id="fleetPrev" aria-label="Previous Fleet Image">◀</button>
+                <button class="fleet-btn" id="fleetNext" aria-label="Next Fleet Image">▶</button>
+            </div>
+            <div class="fleet-dots" id="fleetDots"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Transportation Solutions</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Fixed Route Shuttles</h3>
+                    <p>Pre-defined routes for maximum efficiency and cost-effectiveness</p>
+                    <ul>
+                        <li>Optimized routes</li>
+                        <li>Scheduled timings</li>
+                        <li>Cost-effective</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home to Office</h3>
+                    <p>Door-to-door pickup and drop services for employees</p>
+                    <ul>
+                        <li>Door-to-door service</li>
+                        <li>Flexible timings</li>
+                        <li>Live tracking</li>
+                    </ul>
+                    <button class="service-btn" onclick="FleetCabs.startLiveTracking()">
+                        <i class="fas fa-map-marker-alt"></i> Live Tracking
+                    </button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Corporate Car Rental</h3>
+                    <p>Premium vehicles for corporate travel and special occasions</p>
+                    <ul>
+                        <li>Premium vehicles</li>
+                        <li>Professional drivers</li>
+                        <li>24/7 availability</li>
+                    </ul>
+                    <button class="service-btn" onclick="FleetCabs.startLiveCamera()">
+                        <i class="fas fa-video"></i> Live Camera
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two solution pillars (MoveInSync One vs Ion style) -->
+    <section class="services fc-pillars" id="solutions">
+        <div class="container">
+            <h2>Two Ways We Power Your Commute</h2>
+            <div class="fc-pillars-grid">
+                <article class="fc-pillar-card">
+                    <span class="fc-pillar-tag">End-to-end</span>
+                    <h3>FleetCabs One — Operations &amp; Fleet</h3>
+                    <p>We run vehicles, drivers, and dispatch for you: rostering, shift adherence, escalation desk, and on-ground supervisors so your HR and admin teams stay focused on the business.</p>
+                    <a href="#contact" class="fc-readmore">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="fc-pillar-card">
+                    <span class="fc-pillar-tag">Technology</span>
+                    <h3>FleetCabs Connect — Apps &amp; Control Tower</h3>
+                    <p>Passenger and driver apps, live GPS, geofences, SOS workflows, and dashboards for billing and compliance — your digital command centre for office commute.</p>
+                    <a href="smart-features.html" class="fc-readmore">Read more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auto-Sliding Features Banner -->
+    <section class="features-banner">
+        <div class="banner-container">
+            <div class="banner-slider" id="featuresSlider">
+                <div class="banner-slide active">
+                    <div class="banner-content">
+                        <i class="fas fa-video"></i>
+                        <h3>Live Camera Monitoring</h3>
+                        <p>Real-time vehicle surveillance for complete safety assurance</p>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>GPS Live Tracking</h3>
+                        <p>Track your employees' journey in real-time with precision</p>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Route Optimization</h3>
+                        <p>Smart algorithms ensure fastest and most efficient routes</p>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Advanced Safety Features</h3>
+                        <p>Emergency panic button and 24/7 safety monitoring</p>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Eco-Friendly Solutions</h3>
+                        <p>Carbon footprint tracking and green transportation options</p>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Employee Rewards</h3>
+                        <p>Gamification system with rewards for eco-friendly commuting</p>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-indicators" id="bannerIndicators">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+                <span class="dot" onclick="currentSlide(5)"></span>
+                <span class="dot" onclick="currentSlide(6)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose FleetCabs?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Live Tracking</h3>
+                    <p>Real-time vehicle tracking for enhanced safety and transparency</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety First</h3>
+                    <p>Verified drivers, GPS monitoring, and emergency support</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>On-Time Service</h3>
+                    <p>Punctual pickup and drop with optimized route planning</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Simple online booking system with instant confirmations</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support for all your queries</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Analytics & Reports</h3>
+                    <p>Detailed reports and analytics for better fleet management</p>
+                </div>
+                <div class="feature weather-feature">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Weather Integration</h3>
+                    <p>Smart route planning based on real-time weather conditions</p>
+                    <div class="weather-widget" id="weatherWidget">
+                        <div class="weather-info">
+                            <span class="temp">28°C</span>
+                            <span class="condition">Sunny</span>
+                        </div>
+                        <button class="weather-btn" onclick="updateWeather()">
+                            <i class="fas fa-refresh"></i> Update
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scale metrics (MoveInSync platform numbers) -->
+    <section class="services fc-scale-section" id="scale">
+        <div class="container">
+            <h2>Office Commute at Scale</h2>
+            <p class="fc-scale-note">Snapshot of our operations platform — numbers grow with every new client.</p>
+            <div class="fc-scale-grid">
+                <div class="fc-scale-cell">
+                    <div class="fc-scale-num-wrap">
+                        <span class="counter fc-scale-num" data-target="150">0</span><span class="fc-scale-suffix">+</span>
+                    </div>
+                    <p>Corporate clients</p>
+                </div>
+                <div class="fc-scale-cell">
+                    <div class="fc-scale-num-wrap">
+                        <span class="counter fc-scale-num" data-target="75">0</span><span class="fc-scale-suffix">+</span>
+                    </div>
+                    <p>Vehicles on road</p>
+                </div>
+                <div class="fc-scale-cell">
+                    <div class="fc-scale-num-wrap">
+                        <span class="counter fc-scale-num" data-target="15">0</span><span class="fc-scale-suffix">+</span>
+                    </div>
+                    <p>Cities covered</p>
+                </div>
+                <div class="fc-scale-cell">
+                    <div class="fc-scale-num-wrap">
+                        <span class="counter fc-scale-num" data-target="50">0</span><span class="fc-scale-suffix">K+</span>
+                    </div>
+                    <p>Monthly trips</p>
+                </div>
+                <div class="fc-scale-cell">
+                    <div class="fc-scale-num-wrap">
+                        <span class="counter fc-scale-num" data-target="99">0</span><span class="fc-scale-suffix">%</span>
+                    </div>
+                    <p>SLA tracking coverage</p>
+                </div>
+                <div class="fc-scale-cell">
+                    <div class="fc-scale-num-wrap">
+                        <span class="counter fc-scale-num" data-target="24">0</span><span class="fc-scale-suffix">/7</span>
+                    </div>
+                    <p>Operations desk</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global / reach strip -->
+    <section class="services fc-global-section" id="reach" aria-label="Coverage">
+        <div class="container">
+            <div class="fc-global-inner">
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <h3>Rooted in Mumbai. Built for India.</h3>
+                <p>15+ cities • IT corridors &amp; industrial belts • Dedicated programs for night shifts &amp; women-only routes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About FleetCabs</h2>
+                    <p>पिछले कई सालों से हम call centre और IT companies के लिए vendorship में fixed pickup और drop service provide कर रहे हैं। हमारी expertise और dedication से हमने 100+ companies का trust जीता है।</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <h4>Years of Experience</h4>
+                            <p>10+ Years serving corporate clients</p>
+                        </div>
+                        <div class="about-stat">
+                            <h4>Fleet Size</h4>
+                            <p>50+ vehicles including sedans, SUVs, and buses</p>
+                        </div>
+                        <div class="about-stat">
+                            <h4>Service Coverage</h4>
+                            <p>10+ cities across India with expansion plans</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-visual" role="img" aria-label="FleetCabs corporate fleet and operations"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success stories (MoveInSync downloads) -->
+    <section class="services fc-stories" id="success-stories">
+        <div class="container">
+            <h2>Success Stories</h2>
+            <p class="fc-scale-note" style="margin-top:-1.5rem;">See how FleetCabs helps teams cut chaos and cost in employee transport.</p>
+            <div class="fc-stories-grid">
+                <article class="fc-story-card">
+                    <h3>From spreadsheets to one control tower</h3>
+                    <p>A multi-city BPO replaced manual routing with our dashboards and saw fewer no-shows and faster dispute resolution.</p>
+                    <a href="https://wa.me/918850976680?text=Please%20share%20the%20FleetCabs%20BPO%20case%20study." target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i> Request summary</a>
+                </article>
+                <article class="fc-story-card">
+                    <h3>Safety-first night shifts for women employees</h3>
+                    <p>Live tracking, IVR checks, and escort workflows helped a tech campus meet its compliance and D&amp;I commitments.</p>
+                    <a href="https://wa.me/918850976680?text=Please%20share%20the%20FleetCabs%20safety%20case%20study." target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i> Request summary</a>
+                </article>
+                <article class="fc-story-card">
+                    <h3>Right-sizing fleet for hybrid work</h3>
+                    <p>Shuttle + ad-hoc cab mix with transparent billing helped a GCC stabilise transport spend quarter on quarter.</p>
+                    <a href="https://wa.me/918850976680?text=Please%20share%20the%20FleetCabs%20hybrid%20work%20case%20study." target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i> Request summary</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <h2>Our Leadership Team</h2>
+            <div class="team-slider-container">
+                <div class="team-horizontal-wrap">
+                    <div class="team-horizontal-track" id="teamHorizontalTrack" tabindex="0" aria-label="Leadership team — scroll horizontally on small screens">
+                        <article class="team-card">
+                            <div class="member-image">
+                                <img src="images/director.jpg" alt="Sandeep Mayekar - Director" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('member-image--placeholder');">
+                            </div>
+                            <div class="member-info">
+                                <h3>Sandeep Mayekar</h3>
+                                <p class="member-role">Managing Director (MD)</p>
+                                <p class="member-description">Leading our strategic vision and operations with over 15 years of experience in transportation and logistics industry.</p>
+                                <div class="member-contact">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>+91 88509 76680</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="team-card">
+                            <div class="member-image">
+                                <img src="images/ceo.jpg" alt="Saurabh Mishra - CEO" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('member-image--placeholder');">
+                            </div>
+                            <div class="member-info">
+                                <h3>Saurabh Mishra</h3>
+                                <p class="member-role">Chief Executive Officer</p>
+                                <p class="member-description">Driving innovation and growth in fleet management solutions with expertise in technology and business development.</p>
+                                <div class="member-contact">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span>+91 88509 76680</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="team-card">
+                            <div class="member-image">
+                                <img src="images/manager.jpg" alt="Adarsh - Manager" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('member-image--placeholder');">
+                            </div>
+                            <div class="member-info">
+                                <h3>Adarsh</h3>
+                                <p class="member-role">Operations Manager</p>
+                                <p class="member-description">Ensuring smooth daily operations and maintaining high-quality service standards across all our fleet services.</p>
+                                <div class="member-contact">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    <span>operations@fleetcabs.com</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <p class="team-horizontal-hint" aria-hidden="true">Swipe sideways on mobile to see all leaders · auto-scroll</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="clients">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <p class="fc-subheading">In their words — safety, transparency, and cost control.</p>
+            <div class="testimonial-slider" data-testimonial-slider data-interval="5500">
+                <div class="testimonial-slider__track">
+                    <div class="testimonial-slider__slide">
+                        <div class="testimonial">
+                            <div class="testimonial-content">
+                                <p>"FleetCabs has been extremely reliable for our employee transportation. Their punctuality and safety measures are commendable."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <h4>Rajesh Kumar</h4>
+                                <p>HR Manager, TechCorp Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slider__slide">
+                        <div class="testimonial">
+                            <div class="testimonial-content">
+                                <p>"The live tracking feature gives us complete transparency. Our employees feel safe and secure during their commute."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <h4>Priya Sharma</h4>
+                                <p>Operations Head, CallCenter Pro</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slider__slide">
+                        <div class="testimonial">
+                            <div class="testimonial-content">
+                                <p>"Cost-effective solution with excellent service quality. Highly recommend for corporate transportation needs."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <h4>Amit Patel</h4>
+                                <p>Admin Manager, InfoTech Ltd</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards + insights (MoveInSync hall of fame + blogs) -->
+    <section class="services fc-split-section" id="insights">
+        <div class="container">
+            <div class="fc-split-grid">
+                <div>
+                    <h2 style="text-align:left;margin-bottom:1rem;">Our Hall of Fame</h2>
+                    <p class="fc-scale-note" style="text-align:left;margin:-0.5rem 0 1rem;">Recognition that reflects how seriously we take commute operations.</p>
+                    <ul class="fc-award-list">
+                        <li>Excellence in Corporate Mobility <span>Industry forum — 2024</span></li>
+                        <li>Best Safety Workflow — Employee Transport <span>Logistics council</span></li>
+                        <li>Top Emerging Fleet Partner — Western India <span>Regional awards</span></li>
+                        <li>Customer Delight — BPO Sector <span>Client-nominated</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 style="text-align:left;margin-bottom:1rem;">From Us, To You</h2>
+                    <p class="fc-scale-note" style="text-align:left;margin:-0.5rem 0 1rem;">Latest thinking on shuttles, compliance, and hybrid commute.</p>
+                    <div class="fc-insight-cards">
+                        <a href="services.html" class="fc-insight-card">
+                            <div class="fc-insight-meta">Shuttle playbook · 2026</div>
+                            <h4>Designing fixed routes that still flex with headcount</h4>
+                            <p>How to balance occupancy, ETAs, and employee experience.</p>
+                        </a>
+                        <a href="smart-features.html" class="fc-insight-card">
+                            <div class="fc-insight-meta">Safety · Policy</div>
+                            <h4>Non‑negotiables every night-shift commute policy needs</h4>
+                            <p>Geofences, escalation paths, and audit-ready logs.</p>
+                        </a>
+                        <a href="contact.html" class="fc-insight-card">
+                            <div class="fc-insight-meta">ROI · Finance</div>
+                            <h4>Building the business case for outsourced employee transport</h4>
+                            <p>What CFOs and HR both need on one page.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-footer CTA -->
+    <section class="fc-prefooter-cta" id="talk-experts" aria-label="Contact CTA">
+        <h2>Innovate Your Office Commute</h2>
+        <p>Book a walkthrough of FleetCabs One and FleetCabs Connect — routes, apps, and reporting tailored to your sites.</p>
+        <a href="https://wa.me/918850976680?text=I%27d%20like%20to%20talk%20to%20a%20FleetCabs%20expert." class="fc-cta-btn" target="_blank" rel="noopener">Talk to Our Experts</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+<div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>CEO - Saurabh Mishra</h4>
+                            <p><a href="tel:+918850976680">+91 88509 76680</a></p>
+                            <p><a href="https://wa.me/918850976680" target="_blank">Click to WhatsApp</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@fleetcabs.com</p>
+                            <p>booking@fleetcabs.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>210 PN Kothari Industrial Estate<br>Near Navkaar Hospital, LBS Road<br>Bhandup West, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder="Your Phone" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="service" name="service" required>
+                                <option value="">Select Service</option>
+                                <option value="home-to-office">Home to Office</option>
+                                <option value="fixed-route">Fixed Route Shuttles</option>
+                                <option value="corporate-rental">Corporate Car Rental</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Your Message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content footer-mega-grid">
+                <div class="footer-section footer-brand-col">
+                    <h3>FleetCabs</h3>
+                    <p>Your trusted partner for corporate transportation solutions. Safe, reliable, and efficient services for call centers and IT companies.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-mega-col">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#services">Home to Office</a></li>
+                        <li><a href="#services">Fixed Route Shuttles</a></li>
+                        <li><a href="#services">Corporate Car Rental</a></li>
+                        <li><a href="#fleet-gallery">Fleet Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-mega-col">
+                    <h5>Solutions</h5>
+                    <ul>
+                        <li><a href="#solutions">FleetCabs One</a></li>
+                        <li><a href="smart-features.html">FleetCabs Connect</a></li>
+                        <li><a href="#scale">Scale &amp; SLAs</a></li>
+                        <li><a href="#success-stories">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-mega-col">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="#insights">Insights</a></li>
+                        <li><a href="services.html">Services Guide</a></li>
+                        <li><a href="leadership.html">Leadership</a></li>
+                        <li><a href="contact.html">Media &amp; Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-mega-col">
+                    <h5>Initiatives</h5>
+                    <ul>
+                        <li><a href="#reach">City Coverage</a></li>
+                        <li><a href="#clients">Client Stories</a></li>
+                        <li><a href="add-vehicle.html">Partner Fleet</a></li>
+                        <li><a href="#talk-experts">Talk to Experts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-mega-col">
+                    <h5>About</h5>
+                    <ul>
+                        <li><a href="#about">Who We Are</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section footer-extras-col">
+                    <h4>Contact &amp; App</h4>
+                    <p><i class="fab fa-whatsapp"></i> +91 88509 76680</p>
+                    <p><i class="fas fa-envelope"></i> info@fleetcabs.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</p>
+                    <p style="margin-top:1rem;font-weight:600;">Download App</p>
+                    <div class="app-download-buttons">
+                        <a href="#" class="app-btn"><i class="fab fa-google-play"></i><span>Google Play</span></a>
+                        <a href="#" class="app-btn"><i class="fab fa-apple"></i><span>App Store</span></a>
+                    </div>
+                    <div class="working-hours" style="margin-top:1rem;">
+                        <div class="hours-item"><span class="day">Mon - Sat</span><span class="time">9 - 7</span></div>
+                        <div class="hours-item"><span class="day">Sunday</span><span class="time">Closed</span></div>
+                    </div>
+                </div>
+            </div>
+<div class="footer-bottom">
+                <p>&copy; 2026 FleetCabs. All rights reserved.</p>
+                <div class="developer-credit">
+                    <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+                    <span class="dev-name">Saurabh Mishra</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Your Ride</h2>
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pickup">Pickup Location</label>
+                        <input type="text" id="pickup" name="pickup" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dropoff">Drop-off Location</label>
+                        <input type="text" id="dropoff" name="dropoff" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Service Type</label>
+                    <select id="serviceType" name="serviceType" required>
+                        <option value="">Select Service</option>
+                        <option value="sedan">Sedan (4 seater)</option>
+                        <option value="suv">SUV (7 seater)</option>
+                        <option value="bus">Mini Bus (15+ seater)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="passengers">Number of Passengers</label>
+                    <input type="number" id="passengers" name="passengers" min="1" max="50" required>
+                </div>
+                <button type="submit" class="btn-primary">Book Now</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+
+        
+        // Leadership row: auto horizontal scroll on narrow screens
+        (function teamHorizontalAutoScroll() {
+            const track = document.getElementById('teamHorizontalTrack');
+            if (!track) return;
+            var dir = 1;
+            setInterval(function () {
+                if (window.innerWidth >= 900) return;
+                var maxScroll = track.scrollWidth - track.clientWidth - 2;
+                if (maxScroll <= 0) return;
+                var step = Math.min(track.clientWidth * 0.82, 340);
+                var next = track.scrollLeft + dir * step;
+                if (next >= maxScroll) {
+                    dir = -1;
+                    next = maxScroll;
+                } else if (next <= 0) {
+                    dir = 1;
+                    next = 0;
+                }
+                track.scrollTo({ left: next, behavior: 'smooth' });
+            }, 5500);
+        })();
+
+        
+        // Fleet gallery slider functionality
+        let fleetIndex = 0;
+        const fleetSlider = document.getElementById('fleetSlider');
+        const fleetDotsContainer = document.getElementById('fleetDots');
+        const fleetPrev = document.getElementById('fleetPrev');
+        const fleetNext = document.getElementById('fleetNext');
+
+        const fleetImages = [
+            { primary: 'images/fleet/fleet1.jpg', secondary: 'images/fleet/fleet1.jpg' },
+            { primary: 'images/fleet/fleet2.jpg', secondary: 'images/fleet/fleet2.jpg' },
+            { primary: 'images/fleet/fleet3.jpg', secondary: 'images/fleet/fleet3.jpg' },
+            { primary: 'images/fleet/fleet4.jpg', secondary: 'images/fleet/fleet4.jpg' },
+            { primary: 'images/fleet/fleet5.jpg', secondary: 'images/fleet/fleet5.jpg' },
+            { primary: 'images/fleet/fleet6.jpg', secondary: 'images/fleet/fleet6.jpg' },
+            { primary: 'images/fleet/fleet7.jpg', secondary: 'images/fleet/fleet7.jpg' },
+            { primary: 'images/fleet/fleet8.jpg', secondary: 'images/fleet/fleet8.jpg' },
+            { primary: 'images/fleet/fleet9.jpg', secondary: 'images/fleet/fleet9.jpg' },
+            { primary: 'images/fleet/fleet10.jpg', secondary: 'images/fleet/fleet10.jpg' },
+            { primary: 'images/fleet/fleet11.jpg', secondary: 'images/fleet/fleet11.jpg' },
+            { primary: 'images/fleet/fleet12.jpg', secondary: 'images/fleet/fleet12.jpg' },
+            { primary: 'images/fleet/fleet13.jpg', secondary: 'images/fleet/fleet13.jpg' },
+            { primary: 'images/fleet/fleet14.jpg', secondary: 'images/fleet/fleet14.jpg' },
+            { primary: 'images/fleet/fleet15.jpg', secondary: 'images/fleet/fleet15.jpg' },
+            { primary: 'images/fleet/fleet16.jpg', secondary: 'images/fleet/fleet16.jpg' },
+            { primary: 'images/fleet/fleet17.jpg', secondary: 'images/fleet/fleet17.jpg' },
+            { primary: 'images/fleet/fleet18.jpg', secondary: 'images/fleet/fleet18.jpg' },
+            { primary: 'images/fleet/fleet19.jpg', secondary: 'images/fleet/fleet19.jpg' },
+            { primary: 'images/fleet/fleet20.jpg', secondary: 'images/fleet/fleet20.jpg' }
+        ];
+
+        function buildFleetSlider() {
+            if (!fleetSlider || !fleetDotsContainer) return;
+
+            fleetSlider.innerHTML = '';
+            fleetDotsContainer.innerHTML = '';
+
+            if (fleetImages.length === 0) {
+                const message = document.createElement('div');
+                message.style.padding = '2rem';
+                message.style.textAlign = 'center';
+                message.innerHTML = '<strong>Fleet images not found.</strong><br>Upload fleet1.jpg ... fleet20.jpg into images/fleet';
+                fleetSlider.appendChild(message);
+                return;
+            }
+
+            let loadedImages = 0;
+            const statusElement = document.getElementById('fleetStatus');
+            const updateStatus = () => {
+                if (statusElement) {
+                    statusElement.textContent = `Loaded ${loadedImages} of ${fleetImages.length} images`;
+                }
+            };
+
+            updateStatus();
+
+            fleetImages.forEach((imageSrc, index) => {
+                const imageCheck = new Image();
+                imageCheck.onload = () => {
+                    loadedImages += 1;
+                    console.log(`Fleet image loaded: ${imageSrc.primary}`);
+                    updateStatus();
+                };
+                imageCheck.onerror = () => {
+                    console.error(`Fleet image load failed: ${imageSrc.primary}`);
+                    if (imageSrc.secondary && imageSrc.secondary !== imageSrc.primary) {
+                        console.log(`Trying secondary: ${imageSrc.secondary}`);
+                        imageCheck.src = imageSrc.secondary;
+                    } else {
+                        updateStatus();
+                    }
+                };
+                imageCheck.src = imageSrc.primary;
+
+                const slide = document.createElement('div');
+                slide.className = 'fleet-slide' + (index === 0 ? ' active' : '');
+
+                const imageWrapper = document.createElement('div');
+                imageWrapper.className = 'fleet-image';
+
+                const img = document.createElement('img');
+                img.src = imageSrc.primary;
+                img.alt = `Fleet image ${index + 1}`;
+                img.onerror = () => {
+                    if (img.src.includes(imageSrc.primary)) {
+                        img.src = imageSrc.secondary;
+                    } else {
+                        img.src = 'images/fleet/image.png';
+                    }
+                };
+
+                imageWrapper.appendChild(img);
+                slide.appendChild(imageWrapper);
+                fleetSlider.appendChild(slide);
+
+                const dot = document.createElement('span');
+                dot.className = 'fleet-dot' + (index === 0 ? ' active' : '');
+                dot.dataset.index = index;
+                dot.addEventListener('click', () => {
+                    fleetIndex = index;
+                    showFleetSlide(fleetIndex);
+                });
+
+                fleetDotsContainer.appendChild(dot);
+            });
+
+            const statusElement = document.getElementById('fleetStatus');
+            if (statusElement) {
+                statusElement.textContent = `Loaded ${loadedImages} of ${fleetImages.length} images`;
+            }
+
+            if (loadedImages === 0) {
+                setTimeout(() => {
+                    if (loadedImages === 0) {
+                        fleetSlider.innerHTML = `
+                            <div class="fleet-placeholder">
+                                Fleet images failed to load. कृपया सुनिश्चित करें कि <code>images/fleet/fleet1.jpg</code> ... <code>fleet20.jpg</code> पब्लिकलोड में मौजूद हैं।
+                            </div>
+                        `;
+                        if (statusElement) {
+                            statusElement.textContent = 'No valid fleet images found. Check file paths or upload missing files.';
+                        }
+                    }
+                }, 1500);
+            }
+        }
+
+        function showFleetSlide(index) {
+            const fleetSlides = document.querySelectorAll('.fleet-slide');
+            const fleetDots = document.querySelectorAll('.fleet-dot');
+            if (fleetSlides.length === 0 || fleetDots.length === 0) return;
+
+            fleetSlides.forEach(s => s.classList.remove('active'));
+            fleetDots.forEach(d => d.classList.remove('active'));
+
+            const validIndex = index % fleetSlides.length;
+            fleetSlides[validIndex].classList.add('active');
+            fleetDots[validIndex].classList.add('active');
+        }
+
+        function nextFleet() {
+            fleetIndex = (fleetIndex + 1) % fleetImages.length;
+            showFleetSlide(fleetIndex);
+        }
+
+        function prevFleet() {
+            fleetIndex = (fleetIndex - 1 + fleetImages.length) % fleetImages.length;
+            showFleetSlide(fleetIndex);
+        }
+
+        buildFleetSlider();
+
+        if (fleetNext) fleetNext.addEventListener('click', nextFleet);
+        if (fleetPrev) fleetPrev.addEventListener('click', prevFleet);
+
+        setInterval(nextFleet, 4000);
+        
+
+        
+        // Welcome text typing animation
+        const welcomeTexts = [
+            'Welcome to FleetCabs',
+            'स्वागत है FleetCabs में',
+            'Corporate Transportation',
+            'Reliable • Safe • Efficient'
+        ];
+        
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeText() {
+            const currentText = welcomeTexts[textIndex];
+            const displayText = currentText.substring(0, charIndex);
+            
+            const welcomeElement = document.getElementById('welcomeText');
+            if (welcomeElement) {
+                welcomeElement.textContent = displayText;
+            }
+            
+            if (!isDeleting && charIndex < currentText.length) {
+                charIndex++;
+                setTimeout(typeText, 100);
+            } else if (isDeleting && charIndex > 0) {
+                charIndex--;
+                setTimeout(typeText, 50);
+            } else if (charIndex === currentText.length) {
+                isDeleting = true;
+                setTimeout(typeText, 2000);
+            } else if (charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % welcomeTexts.length;
+                setTimeout(typeText, 500);
+            }
+        }
+        
+        // Start typing animation
+        setTimeout(typeText, 1000);
+        
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Banner slider functionality
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.dot');
+        
+        function showSlide(index) {
+            if (slides.length > 0) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                if (dots[index]) dots[index].classList.add('active');
+            }
+        }
+        
+        function nextSlide() {
+            slideIndex = (slideIndex + 1) % slides.length;
+            showSlide(slideIndex);
+        }
+        
+        function currentSlide(index) {
+            slideIndex = index - 1;
+            showSlide(slideIndex);
+        }
+        
+        // Auto-advance slides
+        if (slides.length > 0) {
+            setInterval(nextSlide, 4000);
+        }
+        
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            setTimeout(animateCounters, 2000);
+        });
+        
+// Modal functionality
+        function openBookingModal() {
+            window.open('https://wa.me/918850976680', '_blank');
+        }
+        
+        function openDemo() {
+            window.open('https://wa.me/918850976680', '_blank');
+        }
+    </script>
+    <script src="js/enterprise-enhancements.js"></script>
+    <script src="js/mega-nav.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

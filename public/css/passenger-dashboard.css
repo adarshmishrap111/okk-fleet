@@ -1,0 +1,1141 @@
+/* Passenger Dashboard Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.passenger-body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.passenger-header {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF6B35 100%);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.company-name {
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.current-time {
+    background: rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.passenger-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.passenger-profile i {
+    font-size: 32px;
+}
+
+.logout-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Main Content */
+.passenger-main {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Ride Status Section */
+.ride-status-section {
+    margin-bottom: 30px;
+}
+
+.ride-status-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.status-header h2 {
+    color: #333;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.waiting {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.confirmed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.enroute {
+    background: #cce5ff;
+    color: #0066cc;
+}
+
+.status-badge.arrived {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-badge.completed {
+    background: #e7e7e7;
+    color: #495057;
+}
+
+/* Ride Info */
+.ride-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: start;
+}
+
+.route-info h3 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.route-info p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.timing-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.time-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.time-item i {
+    color: #FF8C00;
+    font-size: 20px;
+    width: 25px;
+    text-align: center;
+}
+
+.time-item p {
+    margin: 0;
+}
+
+.time-item p:first-child {
+    color: #666;
+    font-size: 14px;
+}
+
+.time-item p:last-child {
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Driver Info */
+.driver-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid #FF8C00;
+}
+
+.driver-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FF8C00, #FF6B35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    color: white;
+    font-size: 32px;
+}
+
+.driver-details h4 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.driver-details p {
+    color: #666;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.driver-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.call-driver-btn, .message-driver-btn {
+    background: #FF8C00;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    width: 45px;
+    height: 45px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.call-driver-btn:hover, .message-driver-btn:hover {
+    background: #FF6B35;
+    transform: translateY(-2px);
+}
+
+/* Tracking Section */
+.tracking-section {
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+.map-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.live-map {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    height: 300px;
+}
+
+.map-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #666;
+    position: relative;
+}
+
+.map-placeholder i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #FF8C00;
+}
+
+.vehicle-position {
+    position: absolute;
+    top: 60%;
+    left: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.eta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.eta-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 25px;
+    text-align: center;
+}
+
+.eta-card h4 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.eta-time {
+    font-size: 32px;
+    font-weight: 700;
+    color: #FF8C00;
+    margin-bottom: 10px;
+}
+
+.eta-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.eta-progress {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    background: #e9ecef;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    background: linear-gradient(135deg, #FF8C00, #FF6B35);
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+/* Quick Actions */
+.actions-section {
+    margin-bottom: 30px;
+}
+
+.quick-actions {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.quick-actions h3 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #FF8C00, #FF6B35);
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,140,0,0.3);
+}
+
+.action-btn i {
+    font-size: 24px;
+}
+
+/* Schedule Section */
+.schedule-section, .history-section, .notifications-section {
+    margin-bottom: 30px;
+}
+
+.schedule-container, .history-container, .notifications-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.schedule-header h3, .history-container h3, .notifications-container h3 {
+    color: #333;
+    font-size: 20px;
+}
+
+.refresh-btn {
+    background: #17a2b8;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background: #138496;
+}
+
+.schedule-item, .history-item, .notification-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.3s ease;
+}
+
+.schedule-item:hover, .history-item:hover, .notification-item:hover {
+    background: #f8f9fa;
+}
+
+.schedule-item:last-child, .history-item:last-child, .notification-item:last-child {
+    border-bottom: none;
+}
+
+.item-info h4 {
+    color: #333;
+    margin: 0 0 5px 0;
+    font-size: 16px;
+}
+
+.item-info p {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+}
+
+.item-status {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Modals */
+.book-ride-modal, .emergency-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-ride-modal.active, .emergency-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.emergency-content {
+    max-width: 400px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.emergency-header {
+    background: #dc3545;
+    color: white;
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-header h3 {
+    color: #333;
+    margin: 0;
+    font-size: 20px;
+}
+
+.emergency-header h3 {
+    color: white;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+    padding: 5px;
+}
+
+.emergency-header .close-btn {
+    color: white;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+/* Booking Form */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #FF8C00;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #FF8C00, #FF6B35);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: #5a6268;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,140,0,0.3);
+}
+
+/* Emergency Options */
+.emergency-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.emergency-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.emergency-btn:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.emergency-btn i {
+    font-size: 20px;
+}
+
+/* Notification Toast */
+.notification-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 15px 20px;
+    display: none;
+    z-index: 1001;
+    border-left: 4px solid #FF8C00;
+}
+
+.notification-toast.show {
+    display: block;
+    animation: slideInRight 0.3s ease;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast-content i {
+    color: #FF8C00;
+    font-size: 18px;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .ride-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .map-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .passenger-header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header-right {
+        gap: 15px;
+    }
+    
+    .passenger-main {
+        padding: 20px;
+    }
+    
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .timing-info {
+        gap: 10px;
+    }
+    
+    .driver-actions {
+        flex-direction: row;
+        gap: 10px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .form-actions {
+        justify-content: stretch;
+    }
+    
+    .form-actions button {
+        flex: 1;
+    }
+}
+
+/* Feature Access Panel */
+.feature-panel {
+    margin-bottom: 2rem;
+}
+
+.feature-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.feature-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    position: relative;
+    color: #ffffff;
+}
+
+.feature-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.feature-btn i {
+    font-size: 2rem;
+    color: #ff9800;
+}
+
+.feature-btn span {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.feature-btn.rewards-btn i { color: #ffc107; }
+.feature-btn.weather-btn i { color: #00bcd4; }
+.feature-btn.camera-btn i { color: #4caf50; }
+.feature-btn.ai-btn i { color: #9c27b0; }
+
+.notification-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #f44336;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.live-indicators {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.indicator-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.text-success { color: #4caf50; }
+
+/* Rewards Modal */
+.rewards-modal { max-width: 600px; }
+
+.rewards-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.current-score {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(45deg, rgba(255, 193, 7, 0.1), rgba(255, 87, 34, 0.1));
+    border-radius: 15px;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#ffc107 0deg 245deg, rgba(255, 193, 7, 0.2) 245deg 360deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.score-circle::before {
+    content: '';
+    width: 70px;
+    height: 70px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.score {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffc107;
+    position: relative;
+    z-index: 1;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #ffb74d;
+    position: relative;
+    z-index: 1;
+}
+
+.score-info h4 {
+    color: #ffc107;
+    margin: 0 0 0.5rem 0;
+}
+
+.score-info p {
+    color: #b0bec5;
+    margin: 0;
+}
+
+.achievement-list h4 { color: #4caf50; margin-bottom: 1rem; }
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid #4caf50;
+    margin-bottom: 0.8rem;
+}
+
+.achievement-item i { color: #4caf50; font-size: 1.2rem; }
+
+.available-rewards h4 { color: #9c27b0; margin-bottom: 1rem; }
+
+.reward-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+}
+
+.reward-option i {
+    color: #ff9800;
+    font-size: 1.5rem;
+    width: 40px;
+    text-align: center;
+}
+
+.reward-option span {
+    flex: 1;
+    color: #ffffff;
+}
+
+.reward-option .redeem-btn {
+    background: linear-gradient(45deg, #9c27b0, #673ab7);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.reward-option .redeem-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 3px 10px rgba(156, 39, 176, 0.4);
+}
+
+/* Weather & Safety Modal */
+.weather-info-detailed {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.current-weather {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(45deg, rgba(0, 188, 212, 0.1), rgba(3, 169, 244, 0.1));
+    border-radius: 15px;
+    border: 1px solid rgba(0, 188, 212, 0.3);
+}
+
+.weather-icon i { font-size: 4rem; color: #ffb74d; }
+
+.weather-data h4 {
+    color: #00bcd4;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+}
+
+.weather-data p { color: #b0bec5; margin: 0.2rem 0; }
+
+.travel-impact h4 { color: #ff9800; margin-bottom: 1rem; }
+
+.impact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.impact-item.good {
+    background: rgba(76, 175, 80, 0.1);
+    border-left: 4px solid #4caf50;
+}
+
+.impact-item.warning {
+    background: rgba(255, 152, 0, 0.1);
+    border-left: 4px solid #ff9800;
+}
+
+.impact-item i { font-size: 1.2rem; }
+.impact-item.good i { color: #4caf50; }
+.impact-item.warning i { color: #ff9800; }
+
+.safety-features h4 { color: #4caf50; margin-bottom: 1rem; }
+
+.safety-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(76, 175, 80, 0.05);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+}
+
+.safety-item i {
+    color: #4caf50;
+    font-size: 1.2rem;
+    width: 30px;
+    text-align: center;
+}
+
+.safety-item span { flex: 1; color: #ffffff; }
+
+.status-active {
+    background: #4caf50;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .feature-buttons { grid-template-columns: repeat(2, 1fr); }
+    .current-score, .current-weather { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+    .header-left h1 {
+        font-size: 20px;
+    }
+    
+    .current-time {
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+    
+    .ride-status-card {
+        padding: 20px;
+    }
+    
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .eta-time {
+        font-size: 24px;
+    }
+    
+    .live-map {
+        height: 200px;
+    }
+    
+    .feature-buttons { grid-template-columns: 1fr; }
+    .live-indicators { flex-direction: column; gap: 0.5rem; }
+}
+
+/* Developer Credit for Passenger Dashboard */
+.developer-credit-dashboard {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.85rem;
+    color: rgba(44, 62, 80, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.developer-credit-dashboard:hover {
+    color: #ff6b35;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    background: rgba(255, 107, 53, 0.05);
+}
+
+.developer-credit-dashboard .dev-text {
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.developer-credit-dashboard .dev-name {
+    font-weight: 600;
+    color: #ff6b35;
+    position: relative;
+    cursor: pointer;
+}
+
+.developer-credit-dashboard .dev-name::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: #ff6b35;
+    transition: width 0.3s ease;
+}
+
+.developer-credit-dashboard .dev-name:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .developer-credit-dashboard {
+        bottom: 10px;
+        right: 10px;
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+}

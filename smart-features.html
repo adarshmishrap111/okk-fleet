@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Features - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/smart-features.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FleetCabs <span>Smart</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#ai-features">AI Features</a></li>
+                <li><a href="#safety">Safety</a></li>
+                <li><a href="#eco-wellness">Eco & Wellness</a></li>
+                <li><a href="#rewards">Rewards</a></li>
+                <li><a href="admin.html" class="login-btn">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="smart-hero">
+        <div class="hero-content">
+            <h1>🤖 **भविष्य का Transportation**<br><span>AI-Powered Smart Features</span></h1>
+            <p>दुनिया की सबसे advanced transportation technology के साथ<br>आपकी यात्रा को smart, safe और sustainable बनाएं।</p>
+            <div class="smart-stats">
+                <div class="smart-stat">
+                    <h3>95%</h3>
+                    <p>Route Efficiency</p>
+                </div>
+                <div class="smart-stat">
+                    <h3>24/7</h3>
+                    <p>AI Monitoring</p>
+                </div>
+                <div class="smart-stat">
+                    <h3>Zero</h3>
+                    <p>Carbon Waste</p>
+                </div>
+            </div>
+        </div>
+        <div class="floating-elements">
+            <div class="float-icon ai"><i class="fas fa-brain"></i></div>
+            <div class="float-icon safety"><i class="fas fa-shield-alt"></i></div>
+            <div class="float-icon eco"><i class="fas fa-leaf"></i></div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section id="ai-features" class="ai-features">
+        <div class="container">
+            <h2>🤖 AI-Powered Smart Solutions</h2>
+            <div class="ai-grid">
+                <!-- Smart Route Optimization -->
+                <div class="ai-card premium">
+                    <div class="ai-icon">
+                        <i class="fas fa-route"></i>
+                        <div class="ai-pulse"></div>
+                    </div>
+                    <h3>Smart Route Optimization</h3>
+                    <p>AI algorithm real-time traffic, weather, और road conditions analyze करके सबसे best route suggest करता है।</p>
+                    <div class="ai-features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time traffic analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Weather-based routing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Fuel optimization</span>
+                        </div>
+                    </div>
+                    <button class="btn-premium" onclick="openAIDemo('route')">Try AI Route</button>
+                </div>
+
+                <!-- Predictive Analytics -->
+                <div class="ai-card premium">
+                    <div class="ai-icon">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="ai-pulse"></div>
+                    </div>
+                    <h3>Predictive Analytics</h3>
+                    <p>Future demand predict करके vehicles को pre-position करता है और maintenance schedule करता है।</p>
+                    <div class="ai-features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Demand forecasting</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Predictive maintenance</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cost optimization</span>
+                        </div>
+                    </div>
+                    <button class="btn-premium" onclick="openAIDemo('predict')">View Analytics</button>
+                </div>
+
+                <!-- Voice Assistant -->
+                <div class="ai-card premium">
+                    <div class="ai-icon">
+                        <i class="fas fa-microphone"></i>
+                        <div class="ai-pulse"></div>
+                    </div>
+                    <h3>Voice Assistant - "Sai"</h3>
+                    <p>Hindi में voice commands से booking करें, tracking करें, और queries solve करें।</p>
+                    <div class="voice-demo">
+                        <div class="voice-wave">
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                        </div>
+                        <p class="voice-text">"Sai, मुझे कल सुबह 9 बजे pickup book करना है"</p>
+                    </div>
+                    <button class="btn-premium voice-btn" onclick="startVoiceAssistant()">
+                        <i class="fas fa-microphone"></i> Start Voice Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Safety Section -->
+    <section id="safety" class="safety-section">
+        <div class="container">
+            <h2>🛡️ Advanced Safety & Security</h2>
+            <div class="safety-grid">
+                <!-- Panic Button -->
+                <div class="safety-card emergency">
+                    <div class="safety-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Smart Panic Button</h3>
+                    <p>Emergency में एक click से police, family और company को alert भेजें।</p>
+                    <div class="panic-demo">
+                        <button class="panic-btn" onclick="demoEmergency()">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            EMERGENCY
+                        </button>
+                        <p class="safety-note">Demo mode - कोई actual alert नहीं भेजेगा</p>
+                    </div>
+                </div>
+
+                <!-- Live Camera Monitoring -->
+                <div class="safety-card">
+                    <div class="safety-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Live Camera Monitoring</h3>
+                    <p>AI-powered cameras से driver behavior और passenger safety monitor करते हैं।</p>
+                    <div class="camera-feed">
+                        <div class="camera-placeholder">
+                            <i class="fas fa-video"></i>
+                            <p>Live Camera Feed</p>
+                            <div class="recording-indicator">
+                                <div class="rec-dot"></div>
+                                <span>REC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver Behavior Analysis -->
+                <div class="safety-card">
+                    <div class="safety-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>AI Driver Analysis</h3>
+                    <p>Speed, braking, acceleration monitor करके safe driving ensure करते हैं।</p>
+                    <div class="behavior-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Safe Speed</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 92%"></div>
+                            </div>
+                            <span class="metric-value">92%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Smooth Braking</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 88%"></div>
+                            </div>
+                            <span class="metric-value">88%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eco & Wellness Section -->
+    <section id="eco-wellness" class="eco-section">
+        <div class="container">
+            <h2>🌱 Eco-Friendly & Wellness Features</h2>
+            <div class="eco-grid">
+                <!-- Carbon Footprint Calculator -->
+                <div class="eco-card">
+                    <div class="eco-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Carbon Footprint Tracker</h3>
+                    <p>हर trip का environmental impact calculate करके green alternatives suggest करते हैं।</p>
+                    <div class="carbon-display">
+                        <div class="carbon-saved">
+                            <h4>Today's Savings</h4>
+                            <div class="carbon-amount">
+                                <span class="number">2.4</span>
+                                <span class="unit">kg CO₂</span>
+                            </div>
+                        </div>
+                        <div class="carbon-tree">
+                            <i class="fas fa-tree"></i>
+                            <span>= 0.1 Trees</span>
+                        </div>
+                    </div>
+                    <button class="btn-eco" onclick="openCarbonCalculator()">Calculate Impact</button>
+                </div>
+
+                <!-- Employee Wellness -->
+                <div class="eco-card">
+                    <div class="eco-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Employee Wellness</h3>
+                    <p>Travel stress, air quality, और comfort metrics track करके employee wellbeing improve करते हैं।</p>
+                    <div class="wellness-stats">
+                        <div class="wellness-item">
+                            <i class="fas fa-smile"></i>
+                            <span>Comfort Score: 4.8/5</span>
+                        </div>
+                        <div class="wellness-item">
+                            <i class="fas fa-clock"></i>
+                            <span>On-time Rate: 96%</span>
+                        </div>
+                        <div class="wellness-item">
+                            <i class="fas fa-wind"></i>
+                            <span>Air Quality: Good</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Air Quality Monitoring -->
+                <div class="eco-card">
+                    <div class="eco-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Air Quality Monitor</h3>
+                    <p>Real-time air quality data के साथ healthiest routes choose करते हैं।</p>
+                    <div class="air-quality">
+                        <div class="aqi-display">
+                            <div class="aqi-number good">
+                                <span>54</span>
+                                <small>AQI</small>
+                            </div>
+                            <div class="aqi-status">
+                                <span class="status-text">Good</span>
+                                <span class="status-desc">Safe for all activities</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamification & Rewards Section -->
+    <section id="rewards" class="rewards-section">
+        <div class="container">
+            <h2>🎮 Rewards & Gamification</h2>
+            <div class="rewards-grid">
+                <!-- Eco Points System -->
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Eco Warrior Points</h3>
+                    <p>Environment-friendly choices के लिए points earn करें और rewards पाएं।</p>
+                    <div class="points-display">
+                        <div class="current-points">
+                            <span class="points-number">2,450</span>
+                            <span class="points-label">Eco Points</span>
+                        </div>
+                        <div class="next-reward">
+                            <span>Next Reward: ₹500 Gift Voucher</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 73%"></div>
+                            </div>
+                            <span>730 points needed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievement Badges -->
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Achievement Badges</h3>
+                    <p>Different milestones complete करके exclusive badges collect करें।</p>
+                    <div class="badges-collection">
+                        <div class="badge earned">
+                            <i class="fas fa-leaf"></i>
+                            <span>Green Commuter</span>
+                        </div>
+                        <div class="badge earned">
+                            <i class="fas fa-clock"></i>
+                            <span>Punctual Pro</span>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-star"></i>
+                            <span>VIP Traveler</span>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-crown"></i>
+                            <span>Eco Champion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Leaderboard -->
+                <div class="reward-card">
+                    <div class="reward-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Company Leaderboard</h3>
+                    <p>अपनी company की eco-friendly ranking देखें और compete करें।</p>
+                    <div class="leaderboard">
+                        <div class="leaderboard-item rank-1">
+                            <span class="rank">1</span>
+                            <span class="company">TechCorp Solutions</span>
+                            <span class="score">4,892 pts</span>
+                        </div>
+                        <div class="leaderboard-item rank-2">
+                            <span class="rank">2</span>
+                            <span class="company">InfoTech Ltd</span>
+                            <span class="score">4,156 pts</span>
+                        </div>
+                        <div class="leaderboard-item rank-3">
+                            <span class="rank">3</span>
+                            <span class="company">CallCenter Pro</span>
+                            <span class="score">3,943 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Booking Modal -->
+    <div id="smartBookingModal" class="modal">
+        <div class="modal-content smart-modal">
+            <span class="close">&times;</span>
+            <h2>🤖 Smart AI Booking</h2>
+            <div class="ai-booking-container">
+                <div class="ai-suggestions">
+                    <h3>AI Recommendations</h3>
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <i class="fas fa-brain"></i>
+                            <span>Best Route Suggestion</span>
+                        </div>
+                        <p>Route A: 45 mins, ₹280 (Eco-friendly, Less traffic)</p>
+                        <div class="suggestion-benefits">
+                            <span class="benefit eco">-2.1kg CO₂</span>
+                            <span class="benefit time">15 min faster</span>
+                            <span class="benefit cost">₹50 saved</span>
+                        </div>
+                    </div>
+                </div>
+                <form id="smartBookingForm">
+                    <!-- Smart booking form fields -->
+                    <div class="smart-form-group">
+                        <label>🎯 Destination</label>
+                        <input type="text" id="smartDestination" placeholder="AI will suggest optimal routes">
+                        <div class="ai-suggestions-dropdown">
+                            <div class="suggestion-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Cyber City (Fastest route - 32 min)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-ai">
+                        <i class="fas fa-robot"></i> Book with AI
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/smart-features.js"></script>
+</body>
+</html>

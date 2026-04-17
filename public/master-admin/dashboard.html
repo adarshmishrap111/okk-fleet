@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Admin Dashboard - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/master-admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <h2>FleetCabs</h2>
+            <p>Master Admin</p>
+        </div>
+        <nav class="admin-nav">
+            <ul>
+                <li>
+                    <a href="#overview" onclick="showSection('overview')" class="active">
+                        <i class="fas fa-tachometer-alt"></i> System Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="#companies" onclick="showSection('companies')">
+                        <i class="fas fa-building"></i> Companies
+                    </a>
+                </li>
+                <li>
+                    <a href="#users" onclick="showSection('users')">
+                        <i class="fas fa-users"></i> User Management
+                    </a>
+                </li>
+                <li>
+                    <a href="#fleet" onclick="showSection('fleet')">
+                        <i class="fas fa-car"></i> Global Fleet
+                    </a>
+                </li>
+                <li>
+                    <a href="#analytics" onclick="showSection('analytics')">
+                        <i class="fas fa-chart-line"></i> Analytics
+                    </a>
+                </li>
+                <li>
+                    <a href="#billing" onclick="showSection('billing')">
+                        <i class="fas fa-credit-card"></i> Billing
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i> System Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#logs" onclick="showSection('logs')">
+                        <i class="fas fa-list-alt"></i> System Logs
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="admin-info">
+            <div class="admin-avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="admin-details">
+                <h4 id="adminName">System Administrator</h4>
+                <p>Master Admin</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- System Overview Section -->
+        <section id="overview" class="admin-section active">
+            <div class="section-header">
+                <h1>System Overview</h1>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+
+            <!-- Global Stats -->
+            <div class="global-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCompanies">25</h3>
+                        <p>Active Companies</p>
+                        <span class="stat-change positive">+3 this month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalVehicles">342</h3>
+                        <p>Total Vehicles</p>
+                        <span class="stat-change positive">+12 this month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">5,847</h3>
+                        <p>Total Users</p>
+                        <span class="stat-change positive">+156 this month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalTrips">28,945</h3>
+                        <p>Total Trips</p>
+                        <span class="stat-change positive">+1,245 this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Health -->
+            <div class="system-health">
+                <h2>System Health</h2>
+                <div class="health-grid">
+                    <div class="health-card">
+                        <div class="health-header">
+                            <h3>Server Status</h3>
+                            <span class="status-indicator online"></span>
+                        </div>
+                        <div class="health-metrics">
+                            <div class="metric">
+                                <span>CPU Usage</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: 45%;"></div>
+                                </div>
+                                <span>45%</span>
+                            </div>
+                            <div class="metric">
+                                <span>Memory</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: 62%;"></div>
+                                </div>
+                                <span>62%</span>
+                            </div>
+                            <div class="metric">
+                                <span>Disk Space</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: 38%;"></div>
+                                </div>
+                                <span>38%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="health-card">
+                        <div class="health-header">
+                            <h3>Database Status</h3>
+                            <span class="status-indicator online"></span>
+                        </div>
+                        <div class="health-info">
+                            <p><strong>Connections:</strong> 234/500</p>
+                            <p><strong>Response Time:</strong> 12ms</p>
+                            <p><strong>Last Backup:</strong> 2 hours ago</p>
+                            <p><strong>Storage:</strong> 2.3TB / 5TB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="health-card">
+                        <div class="health-header">
+                            <h3>API Status</h3>
+                            <span class="status-indicator online"></span>
+                        </div>
+                        <div class="health-info">
+                            <p><strong>Requests/min:</strong> 1,245</p>
+                            <p><strong>Success Rate:</strong> 99.8%</p>
+                            <p><strong>Avg Response:</strong> 89ms</p>
+                            <p><strong>Error Rate:</strong> 0.2%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="recent-activities">
+                <h2>Recent Activities</h2>
+                <div class="activity-list" id="activityList">
+                    <!-- Activities will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Companies Section -->
+        <section id="companies" class="admin-section">
+            <div class="section-header">
+                <h1>Company Management</h1>
+                <button class="add-btn" onclick="addCompany()">
+                    <i class="fas fa-plus"></i> Add Company
+                </button>
+            </div>
+
+            <div class="companies-grid" id="companiesGrid">
+                <!-- Company cards will be populated -->
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users" class="admin-section">
+            <div class="section-header">
+                <h1>User Management</h1>
+                <div class="user-filters">
+                    <select id="userRoleFilter">
+                        <option value="all">All Roles</option>
+                        <option value="manager">Managers</option>
+                        <option value="driver">Drivers</option>
+                        <option value="passenger">Passengers</option>
+                    </select>
+                    <select id="userCompanyFilter">
+                        <option value="all">All Companies</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="users-table">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- User rows will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Global Fleet Section -->
+        <section id="fleet" class="admin-section">
+            <div class="section-header">
+                <h1>Global Fleet Management</h1>
+                <button class="refresh-btn" onclick="refreshFleetData()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <div class="fleet-overview">
+                <div class="fleet-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-globe"></i>
+                        <h3>Global Fleet Map</h3>
+                        <p>Real-time vehicle locations across all companies</p>
+                        <div class="fleet-markers" id="fleetMarkers">
+                            <!-- Fleet markers will be populated -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fleet-stats">
+                    <div class="fleet-summary">
+                        <h3>Fleet Summary</h3>
+                        <div class="summary-items">
+                            <div class="summary-item">
+                                <span class="summary-label">Active Vehicles</span>
+                                <span class="summary-value" id="activeVehicles">287</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Idle Vehicles</span>
+                                <span class="summary-value" id="idleVehicles">42</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Maintenance</span>
+                                <span class="summary-value" id="maintenanceVehicles">13</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Average Utilization</span>
+                                <span class="summary-value" id="avgUtilization">84%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="admin-section">
+            <div class="section-header">
+                <h1>System Analytics</h1>
+                <div class="analytics-controls">
+                    <select id="analyticsTimeframe">
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                        <option value="90d">Last 3 Months</option>
+                        <option value="1y">Last Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card">
+                    <h3>Revenue Trends</h3>
+                    <div class="chart-placeholder" id="revenueChart">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Revenue analytics chart</p>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>User Growth</h3>
+                    <div class="chart-placeholder" id="userGrowthChart">
+                        <i class="fas fa-chart-area"></i>
+                        <p>User growth chart</p>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Trip Statistics</h3>
+                    <div class="chart-placeholder" id="tripStatsChart">
+                        <i class="fas fa-chart-bar"></i>
+                        <p>Trip statistics chart</p>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Company Performance</h3>
+                    <div class="chart-placeholder" id="companyPerformanceChart">
+                        <i class="fas fa-chart-pie"></i>
+                        <p>Company performance chart</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Billing Section -->
+        <section id="billing" class="admin-section">
+            <div class="section-header">
+                <h1>Billing Management</h1>
+                <button class="add-btn" onclick="generateInvoices()">
+                    <i class="fas fa-file-invoice"></i> Generate Invoices
+                </button>
+            </div>
+
+            <div class="billing-overview">
+                <div class="billing-stats">
+                    <div class="billing-card">
+                        <h3>Monthly Revenue</h3>
+                        <div class="billing-amount">₹12,45,678</div>
+                        <span class="billing-change positive">+15% from last month</span>
+                    </div>
+                    <div class="billing-card">
+                        <h3>Outstanding</h3>
+                        <div class="billing-amount">₹2,34,567</div>
+                        <span class="billing-change negative">12 overdue invoices</span>
+                    </div>
+                    <div class="billing-card">
+                        <h3>This Month</h3>
+                        <div class="billing-amount">₹8,76,543</div>
+                        <span class="billing-change positive">On track</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="billing-table">
+                <table id="billingTable">
+                    <thead>
+                        <tr>
+                            <th>Invoice ID</th>
+                            <th>Company</th>
+                            <th>Period</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billingTableBody">
+                        <!-- Billing rows will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- System Settings Section -->
+        <section id="settings" class="admin-section">
+            <div class="section-header">
+                <h1>System Settings</h1>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>General Settings</h3>
+                    <div class="setting-item">
+                        <label>System Name</label>
+                        <input type="text" value="FleetCabs Management System" id="systemName">
+                    </div>
+                    <div class="setting-item">
+                        <label>Default Currency</label>
+                        <select id="defaultCurrency">
+                            <option value="INR">Indian Rupee (₹)</option>
+                            <option value="USD">US Dollar ($)</option>
+                            <option value="EUR">Euro (€)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Time Zone</label>
+                        <select id="systemTimezone">
+                            <option value="Asia/Kolkata">Asia/Kolkata (GMT+5:30)</option>
+                            <option value="America/New_York">America/New_York (GMT-5)</option>
+                            <option value="Europe/London">Europe/London (GMT+0)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Security Settings</h3>
+                    <div class="setting-item">
+                        <label>Password Policy</label>
+                        <select id="passwordPolicy">
+                            <option value="medium">Medium (8+ chars, mixed case)</option>
+                            <option value="strong">Strong (12+ chars, special chars)</option>
+                            <option value="very-strong">Very Strong (16+ chars, all types)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Session Timeout (minutes)</label>
+                        <input type="number" value="30" id="sessionTimeout">
+                    </div>
+                    <div class="setting-item">
+                        <label>Two-Factor Authentication</label>
+                        <input type="checkbox" id="enableTwoFA" checked>
+                        <span>Enable for all users</span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Notification Settings</h3>
+                    <div class="setting-item">
+                        <label>Email Notifications</label>
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <span>Enable system email notifications</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>SMS Notifications</label>
+                        <input type="checkbox" id="smsNotifications" checked>
+                        <span>Enable SMS alerts</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Push Notifications</label>
+                        <input type="checkbox" id="pushNotifications" checked>
+                        <span>Enable push notifications</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="save-btn" onclick="saveSettings()">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+                <button class="backup-btn" onclick="createBackup()">
+                    <i class="fas fa-download"></i> Create Backup
+                </button>
+                <button class="restore-btn" onclick="restoreBackup()">
+                    <i class="fas fa-upload"></i> Restore Backup
+                </button>
+            </div>
+        </section>
+
+        <!-- System Logs Section -->
+        <section id="logs" class="admin-section">
+            <div class="section-header">
+                <h1>System Logs</h1>
+                <div class="log-filters">
+                    <select id="logLevel">
+                        <option value="all">All Levels</option>
+                        <option value="error">Error</option>
+                        <option value="warning">Warning</option>
+                        <option value="info">Info</option>
+                        <option value="debug">Debug</option>
+                    </select>
+                    <input type="date" id="logDate">
+                    <button class="refresh-btn" onclick="refreshLogs()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="logs-container">
+                <div class="logs-table" id="logsTable">
+                    <!-- Logs will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-admin">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ffd700;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/master-admin.js"></script>
+</body>
+</html>

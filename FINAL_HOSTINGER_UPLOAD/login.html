@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FleetCabs Login - Secure Access</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚗</text></svg>">
+    
+    <!-- All CSS Embedded for Guaranteed Loading -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+        
+        .login-form-section {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-info-section {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-info-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: movePattern 20s linear infinite;
+        }
+        
+        @keyframes movePattern {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .brand-logo h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .brand-logo span {
+            color: #ff6b35;
+        }
+        
+        .brand-logo p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-login:hover::before {
+            left: 100%;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+        
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .back-home a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .back-home a:hover {
+            color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(-5px);
+        }
+        
+        .info-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .info-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .info-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .features-list {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .features-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+        
+        .features-list li i {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .user-type-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .user-type-card:hover {
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .user-type-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .user-type-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .user-type-card p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .form-footer p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-links a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 1px solid #ff6b35;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .contact-links a:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .developer-credit {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 3;
+        }
+        
+        .developer-credit .dev-name {
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .spinner-login {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff6b35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 1rem;
+            }
+            
+            .login-info-section {
+                order: -1;
+                padding: 2rem;
+                min-height: 200px;
+            }
+            
+            .login-form-section {
+                padding: 2rem;
+            }
+            
+            .brand-logo h1 {
+                font-size: 2rem;
+            }
+            
+            .info-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .info-content p {
+                font-size: 1rem;
+            }
+            
+            .user-types-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .developer-credit {
+                position: static;
+                justify-content: center;
+                margin-top: 1rem;
+                order: 1;
+            }
+        }
+        
+        /* Animation for form inputs */
+        .form-group {
+            animation: slideInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Error message styles */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #e74c3c;
+            background: #fff5f5;
+        }
+        
+        .form-group.error .error-message {
+            display: block;
+        }
+    </style>
+    
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/responsive-global.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading">
+        <div class="spinner-login"></div>
+        <p>Logging you in...</p>
+    </div>
+
+    <div class="login-container">
+        <!-- Login Form Section -->
+        <div class="login-form-section">
+            <div class="brand-logo">
+                <h1>Fleet<span>Cabs</span></h1>
+                <p>Secure Access Portal</p>
+            </div>
+            
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="userType">Select User Type</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Choose your role...</option>
+                        <option value="master-admin">Master Admin</option>
+                        <option value="admin">Admin</option>
+                        <option value="company-manager">Company Manager</option>
+                        <option value="driver">Driver</option>
+                        <option value="passenger">Passenger</option>
+                    </select>
+                    <div class="error-message">Please select a user type</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username / Email</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+                    <div class="error-message">Username is required</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <div class="error-message">Password is required</div>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+            
+            <div class="back-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+            
+            <div class="form-footer">
+                <p>Need help accessing your account?</p>
+                <div class="contact-links">
+                    <a href="tel:+919320443222"><i class="fas fa-phone"></i> Call Support</a>
+                    <a href="mailto:support@fleetcabs.com"><i class="fas fa-envelope"></i> Email Us</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Login Info Section -->
+        <div class="login-info-section">
+            <div class="info-content">
+                <h2>Welcome Back!</h2>
+                <p>Access your personalized dashboard based on your role in the FleetCabs ecosystem.</p>
+                
+                <div class="user-types-grid">
+                    <div class="user-type-card">
+                        <i class="fas fa-crown"></i>
+                        <h4>Master Admin</h4>
+                        <p>Full system control</p>
+                    </div>
+                    <div class="user-type-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h4>Admin</h4>
+                        <p>Fleet management</p>
+                    </div>
+                    <div class="user-type-card">
+                        <i class="fas fa-building"></i>
+                        <h4>Company Manager</h4>
+                        <p>Employee transport</p>
+                    </div>
+                    <div class="user-type-card">
+                        <i class="fas fa-car"></i>
+                        <h4>Driver</h4>
+                        <p>Route & trips</p>
+                    </div>
+                    <div class="user-type-card">
+                        <i class="fas fa-user"></i>
+                        <h4>Passenger</h4>
+                        <p>Book & track rides</p>
+                    </div>
+                </div>
+                
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        Secure authentication
+                    </li>
+                    <li>
+                        <i class="fas fa-mobile-alt"></i>
+                        Mobile-friendly interface
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        24/7 system access
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="developer-credit">
+                <span>Developed by</span>
+                <span class="dev-name">Saurabh Mishra</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User credentials database
+        const users = {
+            'master-admin': {
+                'master@fleetcabs.com': { password: 'master123', redirect: 'dashboards/master-admin.html' },
+                'masteradmin': { password: 'master123', redirect: 'dashboards/master-admin.html' }
+            },
+            'admin': {
+                'admin@fleetcabs.com': { password: 'admin123', redirect: 'dashboards/admin.html' },
+                'admin': { password: 'admin123', redirect: 'dashboards/admin.html' }
+            },
+            'company-manager': {
+                'manager@company.com': { password: 'manager123', redirect: 'dashboards/company-manager.html' },
+                'manager1': { password: 'manager123', redirect: 'dashboards/company-manager.html' },
+                'manager2': { password: 'manager123', redirect: 'dashboards/company-manager.html' }
+            },
+            'driver': {
+                'driver@fleetcabs.com': { password: 'driver123', redirect: 'dashboards/driver.html' },
+                'driver1': { password: 'driver123', redirect: 'dashboards/driver.html' },
+                'driver2': { password: 'driver123', redirect: 'dashboards/driver.html' },
+                'ramesh': { password: 'ram123', redirect: 'dashboards/driver.html' },
+                'suresh': { password: 'sur123', redirect: 'dashboards/driver.html' }
+            },
+            'passenger': {
+                'passenger@company.com': { password: 'pass123', redirect: 'dashboards/passenger.html' },
+                'employee1': { password: 'emp123', redirect: 'dashboards/passenger.html' },
+                'employee2': { password: 'emp123', redirect: 'dashboards/passenger.html' },
+                'john.doe': { password: 'john123', redirect: 'dashboards/passenger.html' },
+                'jane.smith': { password: 'jane123', redirect: 'dashboards/passenger.html' }
+            }
+        };
+
+        // Form validation and submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userType = document.getElementById('userType').value;
+            const username = document.getElementById('username').value.toLowerCase().trim();
+            const password = document.getElementById('password').value;
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Validate inputs
+            let hasErrors = false;
+            
+            if (!userType) {
+                showError('userType', 'Please select a user type');
+                hasErrors = true;
+            }
+            
+            if (!username) {
+                showError('username', 'Username is required');
+                hasErrors = true;
+            }
+            
+            if (!password) {
+                showError('password', 'Password is required');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return;
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'flex';
+            
+            // Simulate authentication delay
+            setTimeout(() => {
+                if (users[userType] && users[userType][username] && users[userType][username].password === password) {
+                    // Successful login
+                    localStorage.setItem('fleetcabs_user', JSON.stringify({
+                        username: username,
+                        userType: userType,
+                        loginTime: new Date().toISOString()
+                    }));
+                    
+                    // Redirect to appropriate dashboard
+                    window.location.href = users[userType][username].redirect;
+                } else {
+                    // Failed login
+                    document.getElementById('loading').style.display = 'none';
+                    
+                    if (!users[userType] || !users[userType][username]) {
+                        showError('username', 'User not found for selected role');
+                    } else {
+                        showError('password', 'Incorrect password');
+                    }
+                    
+                    // Add shake animation to form
+                    const form = document.getElementById('loginForm');
+                    form.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        form.style.animation = '';
+                    }, 500);
+                }
+            }, 1000);
+        });
+        
+        function showError(fieldName, message) {
+            const field = document.getElementById(fieldName);
+            const formGroup = field.closest('.form-group');
+            const errorMessage = formGroup.querySelector('.error-message');
+            
+            formGroup.classList.add('error');
+            errorMessage.textContent = message;
+        }
+        
+        function clearErrors() {
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+        }
+        
+        // Add shake animation to CSS dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Auto-populate demo credentials based on user type selection
+        document.getElementById('userType').addEventListener('change', function() {
+            const userType = this.value;
+            const usernameField = document.getElementById('username');
+            const passwordField = document.getElementById('password');
+            
+            // Clear fields first
+            usernameField.value = '';
+            passwordField.value = '';
+            
+            // Provide hints for demo credentials
+            if (userType && users[userType]) {
+                const firstUser = Object.keys(users[userType])[0];
+                usernameField.placeholder = `Try: ${firstUser}`;
+                passwordField.placeholder = `Try: ${users[userType][firstUser].password}`;
+            } else {
+                usernameField.placeholder = 'Enter your username or email';
+                passwordField.placeholder = 'Enter your password';
+            }
+        });
+        
+        // Add ripple effect to user type cards
+        document.querySelectorAll('.user-type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const userTypeSelect = document.getElementById('userType');
+                const cardTitle = this.querySelector('h4').textContent;
+                
+                // Map card titles to select values
+                const userTypeMap = {
+                    'Master Admin': 'master-admin',
+                    'Admin': 'admin',
+                    'Company Manager': 'company-manager',
+                    'Driver': 'driver',
+                    'Passenger': 'passenger'
+                };
+                
+                if (userTypeMap[cardTitle]) {
+                    userTypeSelect.value = userTypeMap[cardTitle];
+                    userTypeSelect.dispatchEvent(new Event('change'));
+                    
+                    // Scroll to form on mobile
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.login-form-section').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Console information for developers/testers
+        console.log('🚗 FleetCabs Login System');
+        console.log('📋 Demo Credentials Available:');
+        console.log('┌─────────────────┬──────────────────────┬─────────────┐');
+        console.log('│ Role            │ Username             │ Password    │');
+        console.log('├─────────────────┼──────────────────────┼─────────────┤');
+        console.log('│ Master Admin    │ master@fleetcabs.com │ master123   │');
+        console.log('│ Admin           │ admin@fleetcabs.com  │ admin123    │');
+        console.log('│ Company Manager │ manager@company.com  │ manager123  │');
+        console.log('│ Driver          │ driver@fleetcabs.com │ driver123   │');
+        console.log('│ Passenger       │ employee1            │ emp123      │');
+        console.log('└─────────────────┴──────────────────────┴─────────────┘');
+    </script>
+</body>
+</html>

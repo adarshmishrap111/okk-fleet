@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/driver-dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="driver-body">
+    <!-- Top Header -->
+    <header class="driver-header">
+        <div class="header-left">
+            <h1>FleetCabs Driver</h1>
+            <span class="company-name" id="companyName">Tech Solutions Pvt Ltd</span>
+        </div>
+        <div class="header-right">
+            <div class="driver-status" id="driverStatus">
+                <span class="status-indicator online"></span>
+                <span>Online</span>
+            </div>
+            <div class="current-time" id="currentTime"></div>
+            <div class="driver-profile">
+                <i class="fas fa-user-circle"></i>
+                <span id="driverName">Ramesh Kumar</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="driver-main">
+        <!-- Today's Assignment -->
+        <section class="assignment-section">
+            <div class="assignment-card">
+                <div class="assignment-header">
+                    <h2>Today's Assignment</h2>
+                    <div class="route-status" id="routeStatus">
+                        <span class="status-badge pending">Pending Start</span>
+                    </div>
+                </div>
+                
+                <div class="route-info">
+                    <div class="route-details">
+                        <h3 id="routeName">Route 1 - Electronics City</h3>
+                        <p id="routeDescription">Morning pickup from Electronics City to Office Campus</p>
+                        <div class="route-timing">
+                            <div class="timing-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Start Time: <strong id="startTime">8:00 AM</strong></span>
+                            </div>
+                            <div class="timing-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Total Stops: <strong id="totalStops">5</strong></span>
+                            </div>
+                            <div class="timing-item">
+                                <i class="fas fa-users"></i>
+                                <span>Passengers: <strong id="totalPassengers">15</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="route-actions">
+                        <button class="start-route-btn" id="startRouteBtn" onclick="startRoute()">
+                            <i class="fas fa-play"></i>
+                            Start Route
+                        </button>
+                        <button class="view-map-btn" onclick="showMap()">
+                            <i class="fas fa-map"></i>
+                            View Map
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation & Passengers -->
+        <section class="navigation-section">
+            <div class="nav-container">
+                <!-- Navigation Panel -->
+                <div class="navigation-panel">
+                    <div class="panel-header">
+                        <h3>Navigation</h3>
+                        <button class="gps-btn" onclick="getCurrentLocation()">
+                            <i class="fas fa-crosshairs"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="current-location">
+                        <div class="location-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p><strong>Current Location</strong></p>
+                                <p id="currentLocation">Electronics City Phase 1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="next-stop">
+                        <div class="next-stop-header">
+                            <h4>Next Stop</h4>
+                            <span class="distance" id="nextStopDistance">2.3 km</span>
+                            <div class="weather-info-mini">
+                                <i class="fas fa-sun"></i>
+                                <span>28°C</span>
+                            </div>
+                        </div>
+                        <div class="stop-details">
+                            <h3 id="nextStopName">BTM Layout - Metro Station</h3>
+                            <p id="nextStopPassengers">3 passengers waiting</p>
+                            <div class="ai-suggestion">
+                                <i class="fas fa-brain"></i>
+                                <span>AI suggests alternate route - saves 5 min</span>
+                                <button class="ai-accept-btn" onclick="acceptAISuggestion()">Accept</button>
+                            </div>
+                            <div class="stop-actions">
+                                <button class="arrived-btn" onclick="markArrived()">
+                                    <i class="fas fa-check"></i>
+                                    Mark Arrived
+                                </button>
+                                <button class="navigate-btn" onclick="openNavigation()">
+                                    <i class="fas fa-directions"></i>
+                                    AI Navigate
+                                </button>
+                                <button class="camera-btn" onclick="openVehicleCamera()">
+                                    <i class="fas fa-video"></i>
+                                    Camera
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="route-progress">
+                        <h4>Route Progress</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="routeProgressFill" style="width: 40%"></div>
+                        </div>
+                        <p><span id="completedStops">2</span> of <span id="totalRouteStops">5</span> stops completed</p>
+                    </div>
+
+                    <!-- Advanced Safety Features -->
+                    <div class="safety-panel">
+                        <div class="safety-header">
+                            <h4>🛡️ Safety Monitor</h4>
+                            <div class="safety-status safe">
+                                <i class="fas fa-shield-check"></i>
+                                <span>All Safe</span>
+                            </div>
+                        </div>
+                        
+                        <div class="safety-features">
+                            <div class="safety-feature">
+                                <i class="fas fa-eye"></i>
+                                <span>Driver Monitoring</span>
+                                <div class="status-indicator active"></div>
+                            </div>
+                            <div class="safety-feature">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Emergency Button</span>
+                                <button class="emergency-btn" onclick="triggerEmergency()">SOS</button>
+                            </div>
+                            <div class="safety-feature">
+                                <i class="fas fa-video"></i>
+                                <span>Live Camera Feed</span>
+                                <div class="status-indicator active"></div>
+                            </div>
+                            <div class="safety-feature">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>Health Monitor</span>
+                                <span class="health-status">Normal</span>
+                            </div>
+                        </div>
+
+                        <div class="eco-tracker">
+                            <h5>🌱 Eco Driving Score</h5>
+                            <div class="eco-score-circle">
+                                <div class="score-text">
+                                    <span class="score">87</span>
+                                    <span class="label">ECO</span>
+                                </div>
+                            </div>
+                            <div class="eco-tips">
+                                <p>💡 Maintain steady speed to improve score</p>
+                                <p>+15 points earned today!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passengers Panel -->
+                <div class="passengers-panel">
+                    <div class="panel-header">
+                        <h3>Passengers</h3>
+                        <span class="passenger-count" id="passengerCount">15 Total</span>
+                    </div>
+                    
+                    <div class="passenger-tabs">
+                        <button class="tab-btn active" onclick="showPassengerTab('pickup')">
+                            <i class="fas fa-arrow-up"></i>
+                            Pickup (8)
+                        </button>
+                        <button class="tab-btn" onclick="showPassengerTab('onboard')">
+                            <i class="fas fa-users"></i>
+                            On Board (7)
+                        </button>
+                    </div>
+
+                    <div class="passenger-list" id="passengerList">
+                        <!-- Passenger items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency & Communication -->
+        <section class="communication-section">
+            <div class="communication-panel">
+                <h3>Communication & Emergency</h3>
+                <div class="comm-actions">
+                    <button class="comm-btn emergency" onclick="emergencyCall()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Emergency
+                    </button>
+                    <button class="comm-btn support" onclick="contactSupport()">
+                        <i class="fas fa-headset"></i>
+                        Support
+                    </button>
+                    <button class="comm-btn report" onclick="reportIssue()">
+                        <i class="fas fa-flag"></i>
+                        Report Issue
+                    </button>
+                </div>
+            </div>
+
+            <div class="vehicle-status-panel">
+                <h3>Vehicle Status</h3>
+                <div class="vehicle-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <div>
+                            <p>Speed</p>
+                            <p id="currentSpeed">45 km/h</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-gas-pump"></i>
+                        <div>
+                            <p>Fuel</p>
+                            <p id="fuelLevel">75%</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-route"></i>
+                        <div>
+                            <p>Distance</p>
+                            <p id="totalDistance">12.5 km</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trip History -->
+        <section class="history-section">
+            <div class="history-panel">
+                <h3>Recent Trips</h3>
+                <div class="trip-list" id="tripHistory">
+                    <!-- Trip history items will be populated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Map Modal -->
+    <div class="map-modal" id="mapModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Route Map</h3>
+                <button class="close-btn" onclick="closeMap()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i>
+                    <h4>GPS Navigation Map</h4>
+                    <p>Real-time route and passenger locations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="toast-content">
+            <i class="fas fa-info-circle"></i>
+            <span id="toastMessage">Notification message</span>
+        </div>
+    </div>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-dashboard">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/driver-dashboard.js"></script>
+</body>
+</html>

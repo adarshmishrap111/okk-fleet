@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Add Your Vehicle - FleetCabs</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff6b35;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-item input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-upload-label {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            text-align: center;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover .file-upload-label {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #3498db, #5dade2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .info-box h3 {
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #2c3e50;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-info {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .price-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="css/responsive-global.css">
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Home</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Add Your Vehicle</h1>
+            <p>Join FleetCabs network and earn money with your vehicle</p>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <h3>✅ Application Submitted Successfully!</h3>
+            <p>Our team will review your application and contact you within 24 hours.</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Application Process</h3>
+            <p>Fill out this form completely. Our team will verify your vehicle and documents within 24 hours and send you approval details.</p>
+        </div>
+        
+        <div class="pricing-info">
+            <h3>💰 Earning Plans</h3>
+            <div class="pricing-grid">
+                <div class="price-item">
+                    <h4>Monthly Plan</h4>
+                    <p>Fixed monthly income</p>
+                    <strong>₹25,000 - ₹45,000</strong>
+                </div>
+                <div class="price-item">
+                    <h4>Yearly Plan</h4>
+                    <p>Best rates with bonus</p>
+                    <strong>₹3,00,000 - ₹5,50,000</strong>
+                </div>
+                <div class="price-item">
+                    <h4>Per Trip</h4>
+                    <p>Flexible earnings</p>
+                    <strong>₹150 - ₹500 per trip</strong>
+                </div>
+            </div>
+        </div>
+
+        <form id="vehicleForm">
+            <!-- Owner Information -->
+            <div class="form-section">
+                <h3 class="section-title">👤 Owner Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" name="ownerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number <span class="required">*</span></label>
+                        <input type="tel" name="ownerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="ownerEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhar Number <span class="required">*</span></label>
+                        <input type="text" name="aadharNumber" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Complete Address <span class="required">*</span></label>
+                    <textarea name="ownerAddress" rows="3" required></textarea>
+                </div>
+            </div>
+
+            <!-- Vehicle Information -->
+            <div class="form-section">
+                <h3 class="section-title">🚗 Vehicle Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Vehicle Number <span class="required">*</span></label>
+                        <input type="text" name="vehicleNumber" placeholder="MH12AB1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Brand <span class="required">*</span></label>
+                        <select name="vehicleBrand" required>
+                            <option value="">Select Brand</option>
+                            <option value="Maruti Suzuki">Maruti Suzuki</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Tata">Tata</option>
+                            <option value="Mahindra">Mahindra</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Model <span class="required">*</span></label>
+                        <input type="text" name="vehicleModel" placeholder="Swift Dzire, Innova, etc." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Manufacturing Year <span class="required">*</span></label>
+                        <select name="vehicleYear" required>
+                            <option value="">Select Year</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015</option>
+                            <option value="Other">Older than 2015</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Type <span class="required">*</span></label>
+                        <select name="vehicleType" required>
+                            <option value="">Select Type</option>
+                            <option value="Sedan">Sedan (4 seater)</option>
+                            <option value="SUV">SUV (6-7 seater)</option>
+                            <option value="Hatchback">Hatchback (4 seater)</option>
+                            <option value="Tempo Traveller">Tempo Traveller (12+ seater)</option>
+                            <option value="Bus">Bus (20+ seater)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kilometers Driven <span class="required">*</span></label>
+                        <input type="number" name="kmDriven" placeholder="e.g., 45000" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Vehicle Condition <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="vehicleCondition" value="Excellent" id="excellent" required>
+                            <label for="excellent">Excellent</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="vehicleCondition" value="Good" id="good" required>
+                            <label for="good">Good</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="vehicleCondition" value="Average" id="average" required>
+                            <label for="average">Average</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="vehicleCondition" value="Needs Repair" id="repair" required>
+                            <label for="repair">Needs Minor Repair</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partnership Plan -->
+            <div class="form-section">
+                <h3 class="section-title">🤝 Partnership Plan</h3>
+                <div class="form-group">
+                    <label>Choose Your Plan <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="partnershipPlan" value="Monthly" id="monthly" required>
+                            <label for="monthly">Monthly (₹25K-45K/month)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="partnershipPlan" value="Yearly" id="yearly" required>
+                            <label for="yearly">Yearly (₹3L-5.5L/year + bonus)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="partnershipPlan" value="Per Trip" id="pertrip" required>
+                            <label for="pertrip">Per Trip (₹150-500/trip)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Driver Information -->
+            <div class="form-section">
+                <h3 class="section-title">👨‍💼 Driver Information</h3>
+                <div class="form-group">
+                    <label>Driver Arrangement <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="driverArrangement" value="Own Driver" id="ownDriver" required>
+                            <label for="ownDriver">I have my own driver</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="driverArrangement" value="Company Driver" id="companyDriver" required>
+                            <label for="companyDriver">Company will provide driver</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="driverArrangement" value="Self Drive" id="selfDrive" required>
+                            <label for="selfDrive">I will drive myself</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ownDriverDetails" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Driver Name</label>
+                            <input type="text" name="driverName">
+                        </div>
+                        <div class="form-group">
+                            <label>Driver Mobile</label>
+                            <input type="tel" name="driverPhone">
+                        </div>
+                        <div class="form-group">
+                            <label>License Number</label>
+                            <input type="text" name="licenseNumber">
+                        </div>
+                        <div class="form-group">
+                            <label>Driving Experience (Years)</label>
+                            <select name="drivingExperience">
+                                <option value="">Select Experience</option>
+                                <option value="1-2">1-2 Years</option>
+                                <option value="3-5">3-5 Years</option>
+                                <option value="6-10">6-10 Years</option>
+                                <option value="10+">10+ Years</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="companyDriverDetails" style="display: none;">
+                    <div class="form-group">
+                        <label>Driver Required For (Months)</label>
+                        <select name="driverMonths">
+                            <option value="">Select Duration</option>
+                            <option value="6">6 Months</option>
+                            <option value="12">12 Months</option>
+                            <option value="24">24 Months</option>
+                            <option value="36">36 Months</option>
+                            <option value="Permanent">Permanent</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="form-section">
+                <h3 class="section-title">📋 Required Documents</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>RC (Registration Certificate) <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" name="rcDocument" accept=".jpg,.jpeg,.png,.pdf" required>
+                            <div class="file-upload-label">
+                                📄 Upload RC Copy
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>PUC Certificate <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" name="pucDocument" accept=".jpg,.jpeg,.png,.pdf" required>
+                            <div class="file-upload-label">
+                                📄 Upload PUC Certificate
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Insurance Certificate <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" name="insuranceDocument" accept=".jpg,.jpeg,.png,.pdf" required>
+                            <div class="file-upload-label">
+                                📄 Upload Insurance
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Police Verification Certificate <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" name="policeVerification" accept=".jpg,.jpeg,.png,.pdf" required>
+                            <div class="file-upload-label">
+                                🚔 Upload Police Verification
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Photos (Multiple) <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" name="vehiclePhotos" accept=".jpg,.jpeg,.png" multiple required>
+                            <div class="file-upload-label">
+                                📸 Upload Vehicle Photos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h4>Document Checklist:</h4>
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="documents" value="RC" id="rcCheck" required>
+                        <label for="rcCheck">RC (Registration Certificate) ✅</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="documents" value="PUC" id="pucCheck" required>
+                        <label for="pucCheck">PUC Certificate (Valid) ✅</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="documents" value="Insurance" id="insuranceCheck" required>
+                        <label for="insuranceCheck">Insurance Certificate ✅</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="documents" value="Police" id="policeCheck" required>
+                        <label for="policeCheck">Police Verification Certificate ✅</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="documents" value="Photos" id="photosCheck" required>
+                        <label for="photosCheck">Vehicle Photos (Front, Back, Interior) ✅</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="form-section">
+                <h3 class="section-title">💬 Additional Information</h3>
+                <div class="form-group">
+                    <label>Any Special Requirements or Comments</label>
+                    <textarea name="additionalInfo" rows="4" placeholder="Any specific requirements, preferred working hours, areas of operation, etc."></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" name="terms" id="terms" required>
+                    <label for="terms">I agree to FleetCabs terms and conditions and understand that the company will reply within 24 hours <span class="required">*</span></label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" name="dataConsent" id="dataConsent" required>
+                    <label for="dataConsent">I consent to use my data for verification and business purposes <span class="required">*</span></label>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="btn-submit">
+                    🚀 Submit Application
+                </button>
+                <p style="margin-top: 15px; color: #666;">
+                    Our team will contact you within 24 hours after submission
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Handle driver arrangement radio buttons
+        document.querySelectorAll('input[name="driverArrangement"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const ownDriverDetails = document.getElementById('ownDriverDetails');
+                const companyDriverDetails = document.getElementById('companyDriverDetails');
+                
+                // Hide all details first
+                ownDriverDetails.style.display = 'none';
+                companyDriverDetails.style.display = 'none';
+                
+                if (this.value === 'Own Driver') {
+                    ownDriverDetails.style.display = 'block';
+                } else if (this.value === 'Company Driver') {
+                    companyDriverDetails.style.display = 'block';
+                }
+            });
+        });
+
+        // Handle file upload labels
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const label = this.parentNode.querySelector('.file-upload-label');
+                if (this.files.length > 0) {
+                    label.style.background = 'rgba(39, 174, 96, 0.1)';
+                    label.style.borderColor = '#27ae60';
+                    label.style.color = '#27ae60';
+                    
+                    if (this.files.length === 1) {
+                        label.textContent = `✅ ${this.files[0].name}`;
+                    } else {
+                        label.textContent = `✅ ${this.files.length} files selected`;
+                    }
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Hide form
+            this.style.display = 'none';
+            
+            // Store form data (in real app, this would be sent to server)
+            const formData = new FormData(this);
+            const applicationData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                applicationData[key] = value;
+            }
+            
+            // Add timestamp
+            applicationData.submittedAt = new Date().toISOString();
+            applicationData.status = 'Pending Review';
+            
+            // Store in localStorage (for demo purposes)
+            const applications = JSON.parse(localStorage.getItem('vehicleApplications')) || [];
+            applications.push(applicationData);
+            localStorage.setItem('vehicleApplications', JSON.stringify(applications));
+            
+            console.log('Vehicle application submitted:', applicationData);
+            
+            // Show confirmation after 3 seconds
+            setTimeout(() => {
+                alert('🎉 Application submitted successfully!\n\nApplication ID: VA' + Date.now() + '\n\nOur team will contact you within 24 hours.\n\nThank you for choosing FleetCabs!');
+            }, 1000);
+        });
+
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate form sections on scroll
+            const sections = document.querySelectorAll('.form-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'all 0.6s ease';
+                observer.observe(section);
+            });
+        });
+
+        console.log('🚗 FleetCabs - Add Your Vehicle');
+        console.log('💻 Developed by: Saurabh Mishra');
+        console.log('📋 Vehicle Registration System Ready!');
+    </script>
+</body>
+</html>

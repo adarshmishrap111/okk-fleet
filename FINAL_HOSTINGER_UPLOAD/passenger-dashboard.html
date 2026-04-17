@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Dashboard - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/passenger-dashboard.css">
+    <link rel="stylesheet" href="css/responsive-global.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="passenger-body">
+    <!-- Top Header -->
+    <header class="passenger-header">
+        <div class="header-left">
+            <h1>FleetCabs</h1>
+            <span class="company-name" id="companyName">Tech Solutions Pvt Ltd</span>
+        </div>
+        <div class="header-right">
+            <div class="current-time" id="currentTime"></div>
+            <div class="passenger-profile">
+                <i class="fas fa-user-circle"></i>
+                <span id="passengerName">Priya Sharma</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="passenger-main">
+        <!-- Feature Access Panel -->
+        <section class="feature-panel">
+            <div class="feature-buttons">
+                <button class="feature-btn rewards-btn" onclick="openRewardsModal()">
+                    <i class="fas fa-trophy"></i>
+                    <span>My Rewards</span>
+                    <div class="notification-badge">3</div>
+                </button>
+                <button class="feature-btn weather-btn" onclick="openWeatherModal()">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>Weather & Safety</span>
+                </button>
+                <button class="feature-btn camera-btn" onclick="viewLiveCamera()">
+                    <i class="fas fa-video"></i>
+                    <span>Live Camera</span>
+                </button>
+                <button class="feature-btn ai-btn" onclick="getAIRecommendations()">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Assistant</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Current Ride Status -->
+        <section class="ride-status-section">
+            <div class="ride-status-card">
+                <div class="status-header">
+                    <h2>Current Ride Status</h2>
+                    <div class="ride-status" id="rideStatus">
+                        <span class="status-badge waiting">Waiting for Pickup</span>
+                    </div>
+                    <div class="live-indicators">
+                        <div class="indicator-item">
+                            <i class="fas fa-video text-success"></i>
+                            <span>Live Camera</span>
+                        </div>
+                        <div class="indicator-item">
+                            <i class="fas fa-shield-alt text-success"></i>
+                            <span>Safety Active</span>
+                        </div>
+                        <div class="indicator-item">
+                            <i class="fas fa-leaf text-success"></i>
+                            <span>Eco Mode</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ride-info" id="rideInfo">
+                    <div class="ride-details">
+                        <div class="route-info">
+                            <h3 id="currentRoute">Route 1 - Electronics City</h3>
+                            <p id="routeDescription">Morning pickup from Electronics City to Office Campus</p>
+                        </div>
+                        
+                        <div class="timing-info">
+                            <div class="time-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <p>Pickup Time</p>
+                                    <p><strong id="pickupTime">8:15 AM</strong></p>
+                                </div>
+                            </div>
+                            <div class="time-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <p>Pickup Location</p>
+                                    <p><strong id="pickupLocation">BTM Layout Metro Station</strong></p>
+                                </div>
+                            </div>
+                            <div class="time-item">
+                                <i class="fas fa-flag-checkered"></i>
+                                <div>
+                                    <p>Destination</p>
+                                    <p><strong id="destination">Office Campus</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="driver-info">
+                        <div class="driver-card">
+                            <div class="driver-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="driver-details">
+                                <h4 id="driverName">Ramesh Kumar</h4>
+                                <p id="vehicleNumber">KA01AB1234</p>
+                                <p>Rating: <span id="driverRating">4.8</span> ⭐</p>
+                            </div>
+                            <div class="driver-actions">
+                                <button class="call-driver-btn" onclick="callDriver()">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                                <button class="message-driver-btn" onclick="messageDriver()">
+                                    <i class="fas fa-sms"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tracking-section">
+                    <div class="map-container">
+                        <div class="live-map">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map"></i>
+                                <h4>Live Tracking</h4>
+                                <p>Track your driver's location in real-time</p>
+                                <div class="vehicle-position" id="vehiclePosition">
+                                    <i class="fas fa-car" style="color: #FF8C00; font-size: 24px;"></i>
+                                    <span>Driver Location</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="eta-info">
+                            <div class="eta-card">
+                                <h4>Estimated Arrival</h4>
+                                <div class="eta-time" id="etaTime">5 minutes</div>
+                                <p id="etaDistance">2.3 km away</p>
+                                <div class="eta-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="etaProgressFill" style="width: 60%"></div>
+                                    </div>
+                                    <p>Driver is on the way</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="actions-section">
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-grid">
+                    <button class="action-btn" onclick="bookRide()">
+                        <i class="fas fa-plus"></i>
+                        <span>Book New Ride</span>
+                    </button>
+                    <button class="action-btn" onclick="shareLocation()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share Location</span>
+                    </button>
+                    <button class="action-btn" onclick="emergencyContact()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergency</span>
+                    </button>
+                    <button class="action-btn" onclick="rideHistory()">
+                        <i class="fas fa-history"></i>
+                        <span>Ride History</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ride Schedule -->
+        <section class="schedule-section">
+            <div class="schedule-container">
+                <div class="schedule-header">
+                    <h3>Today's Schedule</h3>
+                    <button class="refresh-btn" onclick="refreshSchedule()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <div class="schedule-list" id="scheduleList">
+                    <!-- Schedule items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Ride History -->
+        <section class="history-section">
+            <div class="history-container">
+                <h3>Recent Rides</h3>
+                <div class="history-list" id="historyList">
+                    <!-- History items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="notifications-section">
+            <div class="notifications-container">
+                <h3>Notifications</h3>
+                <div class="notification-list" id="notificationList">
+                    <!-- Notifications will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Book Ride Modal -->
+    <div class="book-ride-modal" id="bookRideModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book New Ride</h3>
+                <button class="close-btn" onclick="closeBookRideModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="booking-form" onsubmit="submitBooking(event)">
+                    <div class="form-group">
+                        <label for="rideType">Ride Type</label>
+                        <select id="rideType" required>
+                            <option value="">Select ride type</option>
+                            <option value="pickup">Pickup from Home</option>
+                            <option value="drop">Drop to Home</option>
+                            <option value="office">Office Shuttle</option>
+                            <option value="adhoc">Ad-hoc Ride</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rideDate">Date</label>
+                        <input type="date" id="rideDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rideTime">Time</label>
+                        <input type="time" id="rideTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pickupAddress">Pickup Address</label>
+                        <textarea id="pickupAddress" rows="3" placeholder="Enter pickup address" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dropAddress">Drop Address</label>
+                        <textarea id="dropAddress" rows="3" placeholder="Enter drop address" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rideNotes">Additional Notes</label>
+                        <textarea id="rideNotes" rows="2" placeholder="Any special instructions..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeBookRideModal()">Cancel</button>
+                        <button type="submit" class="submit-btn">Book Ride</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="emergency-modal" id="emergencyModal">
+        <div class="modal-content emergency-content">
+            <div class="modal-header emergency-header">
+                <h3>Emergency Contact</h3>
+                <button class="close-btn" onclick="closeEmergencyModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-options">
+                    <button class="emergency-btn" onclick="callEmergency('911')">
+                        <i class="fas fa-phone"></i>
+                        <span>Call Emergency (911)</span>
+                    </button>
+                    <button class="emergency-btn" onclick="callCompanyEmergency()">
+                        <i class="fas fa-headset"></i>
+                        <span>Call Company Support</span>
+                    </button>
+                    <button class="emergency-btn" onclick="shareEmergencyLocation()">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Share Emergency Location</span>
+                    </button>
+                    <button class="emergency-btn" onclick="alertEmergencyContacts()">
+                        <i class="fas fa-users"></i>
+                        <span>Alert Emergency Contacts</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Rewards Modal -->
+    <div class="modal-overlay" id="rewardsModal">
+        <div class="modal-content rewards-modal">
+            <div class="modal-header">
+                <h3>🏆 My Rewards & Points</h3>
+                <button class="close-btn" onclick="closeRewardsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="rewards-overview">
+                    <div class="current-score">
+                        <div class="score-circle">
+                            <span class="score">245</span>
+                            <span class="label">Points</span>
+                        </div>
+                        <div class="score-info">
+                            <h4>Eco Champion!</h4>
+                            <p>You've saved 45 kg CO₂ this month</p>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-list">
+                        <h4>🏅 Recent Achievements</h4>
+                        <div class="achievement-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Eco Warrior - 30 green trips</span>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Punctual Passenger - Always on time</span>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Great Feedback - 5 star rating</span>
+                        </div>
+                    </div>
+                    
+                    <div class="available-rewards">
+                        <h4>🎁 Redeem Rewards</h4>
+                        <div class="reward-option">
+                            <i class="fas fa-coffee"></i>
+                            <span>Free Coffee</span>
+                            <button class="redeem-btn" onclick="redeemReward('coffee')">50 pts</button>
+                        </div>
+                        <div class="reward-option">
+                            <i class="fas fa-car"></i>
+                            <span>Free Weekend Ride</span>
+                            <button class="redeem-btn" onclick="redeemReward('ride')">200 pts</button>
+                        </div>
+                        <div class="reward-option">
+                            <i class="fas fa-gift"></i>
+                            <span>Gift Voucher ₹500</span>
+                            <button class="redeem-btn" onclick="redeemReward('voucher')">300 pts</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather & Safety Info Modal -->
+    <div class="modal-overlay" id="weatherSafetyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🌤️ Today's Travel Conditions</h3>
+                <button class="close-btn" onclick="closeWeatherModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="weather-info-detailed">
+                    <div class="current-weather">
+                        <div class="weather-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="weather-data">
+                            <h4>28°C - Sunny</h4>
+                            <p>Feels like 31°C</p>
+                            <p>Humidity: 65%</p>
+                            <p>Wind: 8 km/h</p>
+                        </div>
+                    </div>
+                    
+                    <div class="travel-impact">
+                        <h4>Travel Impact:</h4>
+                        <div class="impact-item good">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Perfect weather for travel</span>
+                        </div>
+                        <div class="impact-item good">
+                            <i class="fas fa-clock"></i>
+                            <span>No weather delays expected</span>
+                        </div>
+                        <div class="impact-item warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>High UV - Use sunscreen</span>
+                        </div>
+                    </div>
+                    
+                    <div class="safety-features">
+                        <h4>🛡️ Active Safety Features:</h4>
+                        <div class="safety-item">
+                            <i class="fas fa-video"></i>
+                            <span>Live camera monitoring</span>
+                            <div class="status-active">Active</div>
+                        </div>
+                        <div class="safety-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>GPS tracking</span>
+                            <div class="status-active">Active</div>
+                        </div>
+                        <div class="safety-item">
+                            <i class="fas fa-phone"></i>
+                            <span>Emergency contacts</span>
+                            <div class="status-active">Ready</div>
+                        </div>
+                        <div class="safety-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>AI safety monitoring</span>
+                            <div class="status-active">Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="toast-content">
+            <i class="fas fa-info-circle"></i>
+            <span id="toastMessage">Notification message</span>
+        </div>
+    </div>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-dashboard">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/passenger-dashboard.js"></script>
+</body>
+</html>

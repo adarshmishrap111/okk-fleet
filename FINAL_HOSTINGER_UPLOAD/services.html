@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Our Services - FleetCabs</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚗</text></svg>">
+    
+    <!-- Font Awesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 3rem;
+        }
+        
+        .service-content {
+            padding: 2rem;
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .service-desc {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .service-features li i {
+            color: #27ae60;
+            width: 16px;
+        }
+        
+        .service-price {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .price-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .developer-credit {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .developer-credit .dev-name {
+            font-weight: 600;
+            color: #ff6b35;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/responsive-global.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+        </a>
+    </div>
+    
+    <div class="header">
+        <h1><i class="fas fa-car"></i> Our Services</h1>
+        <p>Professional transportation solutions for modern businesses</p>
+    </div>
+    
+    <div class="container">
+        <div class="services-grid">
+            <!-- Fixed Route Shuttles -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Fixed Route Shuttles</h3>
+                    <p class="service-desc">
+                        Pre-defined routes connecting major business hubs with residential areas. 
+                        Regular timings ensure reliable commuting for employees.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Fixed pickup/drop points</li>
+                        <li><i class="fas fa-check"></i> Scheduled timings</li>
+                        <li><i class="fas fa-check"></i> AC vehicles</li>
+                        <li><i class="fas fa-check"></i> GPS tracking</li>
+                        <li><i class="fas fa-check"></i> Professional drivers</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-label">Starting from</div>
+                        <div class="price-amount">₹15/km</div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <!-- Home to Office -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Home to Office</h3>
+                    <p class="service-desc">
+                        Direct pickup from residential locations to office premises. 
+                        Customized routes based on employee locations and office timings.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Door-to-door service</li>
+                        <li><i class="fas fa-check"></i> Flexible timings</li>
+                        <li><i class="fas fa-check"></i> Route optimization</li>
+                        <li><i class="fas fa-check"></i> Real-time tracking</li>
+                        <li><i class="fas fa-check"></i> Monthly packages</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-label">Starting from</div>
+                        <div class="price-amount">₹18/km</div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <!-- Corporate Rental -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Corporate Rental</h3>
+                    <p class="service-desc">
+                        Long-term vehicle rentals for corporate use. Includes maintenance, 
+                        fuel, and driver services with flexible contract terms.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Long-term contracts</li>
+                        <li><i class="fas fa-check"></i> Maintenance included</li>
+                        <li><i class="fas fa-check"></i> Fuel management</li>
+                        <li><i class="fas fa-check"></i> Multiple vehicle types</li>
+                        <li><i class="fas fa-check"></i> 24/7 support</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-label">Starting from</div>
+                        <div class="price-amount">₹25,000/month</div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <!-- Smart Features -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Smart Features</h3>
+                    <p class="service-desc">
+                        Advanced technology integration including mobile app, 
+                        real-time tracking, and digital payment solutions.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Mobile app booking</li>
+                        <li><i class="fas fa-check"></i> Live GPS tracking</li>
+                        <li><i class="fas fa-check"></i> Digital payments</li>
+                        <li><i class="fas fa-check"></i> Trip notifications</li>
+                        <li><i class="fas fa-check"></i> Expense reporting</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-label">Available with</div>
+                        <div class="price-amount">All Plans</div>
+                    </div>
+                    <button class="book-btn">Learn More</button>
+                </div>
+            </div>
+            
+            <!-- Emergency Services -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Emergency Services</h3>
+                    <p class="service-desc">
+                        24/7 emergency transportation services for urgent business needs, 
+                        medical emergencies, and last-minute requirements.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> 24/7 availability</li>
+                        <li><i class="fas fa-check"></i> Quick response time</li>
+                        <li><i class="fas fa-check"></i> Priority booking</li>
+                        <li><i class="fas fa-check"></i> Emergency contacts</li>
+                        <li><i class="fas fa-check"></i> Medical assistance</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-label">Starting from</div>
+                        <div class="price-amount">₹30/km</div>
+                    </div>
+                    <button class="book-btn">Contact Now</button>
+                </div>
+            </div>
+            
+            <!-- Event Transportation -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Event Transportation</h3>
+                    <p class="service-desc">
+                        Specialized transportation for corporate events, conferences, 
+                        and special occasions with coordinated logistics.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Event coordination</li>
+                        <li><i class="fas fa-check"></i> Multiple vehicle types</li>
+                        <li><i class="fas fa-check"></i> Group bookings</li>
+                        <li><i class="fas fa-check"></i> Event scheduling</li>
+                        <li><i class="fas fa-check"></i> Special requirements</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-label">Custom pricing</div>
+                        <div class="price-amount">Contact Us</div>
+                    </div>
+                    <button class="book-btn">Get Quote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Developer Credit -->
+    <div class="developer-credit">
+        <span>Developed by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+    
+    <script>
+        // Book now buttons
+        document.querySelectorAll('.book-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const serviceTitle = this.parentElement.querySelector('.service-title').textContent;
+                alert(`Booking request for ${serviceTitle} submitted! We will contact you shortly.`);
+            });
+        });
+        
+        console.log('🚗 FleetCabs Services');
+        console.log('💻 Developed by: Saurabh Mishra');
+    </script>
+</body>
+</html>

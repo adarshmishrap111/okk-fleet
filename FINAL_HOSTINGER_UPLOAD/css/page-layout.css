@@ -1,0 +1,178 @@
+/* FleetCabs — centered section column + horizontal leadership row */
+
+/* Full-bleed (edge to edge) */
+section.hero,
+nav.navbar {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Same 1200px column as navbar — fixes “shifted left / uneven” cards */
+section:not(.hero):not(.navbar) {
+    display: block;
+    max-width: 1200px !important;
+    width: calc(100% - 2rem) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+
+@media (min-width: 1240px) {
+    section:not(.hero):not(.navbar) {
+        width: 100% !important;
+        max-width: 1200px !important;
+    }
+}
+
+/* Inner container fills the section card */
+section:not(.hero):not(.navbar) > .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: clamp(1rem, 3vw, 1.5rem) !important;
+    padding-right: clamp(1rem, 3vw, 1.5rem) !important;
+}
+
+/* About: balanced two columns, visual block if image missing */
+.about-content {
+    align-items: stretch !important;
+}
+
+.about-image {
+    min-width: 0;
+}
+
+.about-visual {
+    width: 100%;
+    min-height: min(320px, 50vw);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #667eea 0%, #764ba2 50%, #5b21b6 100%);
+    box-shadow: 0 16px 40px rgba(102, 126, 234, 0.35);
+}
+
+/* ---------- Leadership: horizontal row + scroll on small screens ---------- */
+.team-slider-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+.team-horizontal-wrap {
+    width: 100%;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.team-horizontal-track {
+    display: flex;
+    flex-direction: row;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 1.25rem clamp(0.75rem, 2vw, 1.25rem) 1.5rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+.team-horizontal-track::-webkit-scrollbar {
+    height: 8px;
+}
+
+.team-horizontal-track::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 53, 0.45);
+    border-radius: 6px;
+}
+
+.team-card {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    scroll-snap-align: start;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 16px;
+    padding: 1.25rem 1rem 1.5rem;
+    box-sizing: border-box;
+    border: 1px solid #e8e8e8;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 899px) {
+    .team-card {
+        flex: 0 0 min(88vw, 340px);
+        min-width: min(88vw, 340px);
+    }
+}
+
+.team-card .member-image {
+    width: 100% !important;
+    max-width: 220px !important;
+    height: 220px !important;
+    margin: 0 auto 1rem !important;
+}
+
+.team-card .member-image.member-image--placeholder {
+    background: linear-gradient(145deg, #e8eef5 0%, #cbd5e1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-card .member-image.member-image--placeholder::after {
+    content: '';
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #94a3b8;
+    opacity: 0.45;
+}
+
+.team-horizontal-hint {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+    .team-horizontal-hint {
+        display: none;
+    }
+}
+
+.team-card .member-info h3 {
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem) !important;
+}
+
+.team-card .member-description {
+    max-width: 100% !important;
+    font-size: 0.92rem !important;
+}
+
+html[data-theme='dark'] .team-horizontal-wrap {
+    background: #1e293b;
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+html[data-theme='dark'] .team-card {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-color: #475569;
+}
+
+html[data-theme='dark'] .team-card .member-info h3 {
+    color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .team-card .member-description {
+    color: #94a3b8 !important;
+}

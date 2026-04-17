@@ -1,0 +1,205 @@
+/* FleetCabs — dark/light mode, testimonial auto-slider, theme toggle (loads last for overrides) */
+:root {
+    --ent-bg: linear-gradient(135deg, #87ceeb 0%, #e0f6ff 50%, #87ceeb 100%);
+    --ent-surface: #ffffff;
+    --ent-text: #333333;
+    --ent-heading: #2c3e50;
+    --ent-muted: #666666;
+    --ent-accent: #ff6b35;
+    --ent-border: rgba(0, 0, 0, 0.08);
+    --ent-nav-bg: rgba(255, 255, 255, 0.95);
+    --ent-footer-bg: #2c3e50;
+}
+
+html[data-theme="dark"] {
+    --ent-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #0f172a 100%);
+    --ent-surface: #1e293b;
+    --ent-text: #e2e8f0;
+    --ent-heading: #f8fafc;
+    --ent-muted: #94a3b8;
+    --ent-accent: #fb923c;
+    --ent-border: rgba(148, 163, 184, 0.2);
+    --ent-nav-bg: rgba(15, 23, 42, 0.92);
+    --ent-footer-bg: #0b1220;
+}
+
+html[data-theme="dark"] body {
+    background: var(--ent-bg) !important;
+    color: var(--ent-text) !important;
+}
+
+html[data-theme="dark"] .navbar {
+    background: var(--ent-nav-bg) !important;
+    border-bottom: 1px solid var(--ent-border);
+}
+
+html[data-theme="dark"] .nav-logo h2 {
+    color: var(--ent-heading) !important;
+}
+
+html[data-theme="dark"] .nav-menu a {
+    color: var(--ent-text) !important;
+}
+
+html[data-theme="dark"] .hamburger span {
+    background: var(--ent-text) !important;
+}
+
+html[data-theme="dark"] .services,
+html[data-theme="dark"] .features,
+html[data-theme="dark"] .about,
+html[data-theme="dark"] .team,
+html[data-theme="dark"] .testimonials,
+html[data-theme="dark"] .contact {
+    background: var(--ent-surface) !important;
+    color: var(--ent-text) !important;
+    border: 1px solid var(--ent-border);
+}
+
+html[data-theme="dark"] .services h2,
+html[data-theme="dark"] .features h2,
+html[data-theme="dark"] .about h2,
+html[data-theme="dark"] .team h2,
+html[data-theme="dark"] .testimonials h2,
+html[data-theme="dark"] .contact h2 {
+    color: var(--ent-accent) !important;
+}
+
+html[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 50%, #0c4a6e 100%) !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .hero h1 {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .hero p {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .team-slider,
+html[data-theme="dark"] .fleet-slider {
+    background: #334155 !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .service-card h3,
+html[data-theme="dark"] .feature h3 {
+    color: var(--ent-heading) !important;
+}
+
+html[data-theme="dark"] .service-card p,
+html[data-theme="dark"] .feature p {
+    color: var(--ent-muted) !important;
+}
+
+html[data-theme="dark"] .footer {
+    background: var(--ent-footer-bg) !important;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 0.75rem;
+    border-radius: 50%;
+    border: 2px solid var(--ent-accent);
+    background: var(--ent-surface);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(255, 107, 53, 0.35);
+}
+
+.theme-toggle__icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .theme-toggle {
+        margin-left: auto;
+        margin-right: 0.5rem;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+    }
+}
+
+/* Testimonial auto-slider */
+.testimonial-slider {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid var(--ent-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="dark"] .testimonial-slider {
+    background: #334155 !important;
+}
+
+.testimonial-slider__track {
+    display: flex;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.testimonial-slider__slide {
+    flex: 0 0 100%;
+    padding: 2.5rem 2rem;
+    box-sizing: border-box;
+}
+
+.testimonial-slider__slide .testimonial-content p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--ent-muted);
+}
+
+.testimonial-slider__slide .testimonial-author h4 {
+    color: var(--ent-heading);
+    margin-top: 1rem;
+}
+
+.testimonial-slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0 1.25rem;
+}
+
+.testimonial-slider__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 107, 53, 0.35);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.testimonial-slider__dot.is-active {
+    background: #ff6b35;
+    transform: scale(1.15);
+}
+
+html[data-theme="dark"] .testimonial-slider__dot {
+    background: rgba(251, 146, 60, 0.35);
+}
+
+html[data-theme="dark"] .testimonial-slider__dot.is-active {
+    background: #fb923c;
+}

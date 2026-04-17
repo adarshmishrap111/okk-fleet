@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetCabs - Company Manager Dashboard</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        
+        .header {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px; padding: 20px 30px; margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .logo { display: flex; align-items: center; gap: 15px; }
+        
+        .logo-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 24px; font-weight: bold;
+        }
+        
+        .logo-text h1 { font-size: 28px; font-weight: 700; color: #2c3e50; }
+        .logo-text p { color: #666; font-size: 14px; }
+        
+        .user-info { display: flex; align-items: center; gap: 20px; }
+        
+        .logout-btn {
+            background: #e74c3c; color: white; border: none;
+            padding: 12px 24px; border-radius: 10px; cursor: pointer;
+            font-weight: 600; transition: all 0.3s ease;
+        }
+        .logout-btn:hover { background: #c0392b; transform: translateY(-2px); }
+        
+        .action-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px; padding: 30px; margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center; color: #2c3e50; font-size: 24px;
+            font-weight: 700; margin-bottom: 20px;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; padding: 20px 30px;
+            border-radius: 15px; cursor: pointer; font-size: 16px;
+            font-weight: 600; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .action-btn.company { background: linear-gradient(135deg, #ff6b35, #f7931e); }
+        .action-btn.vehicle { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .action-btn.driver { background: linear-gradient(135deg, #3498db, #5dade2); }
+        .action-btn.tracking { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px; padding: 30px; text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover { transform: translateY(-10px); }
+        
+        .stat-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 15px; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 20px;
+            color: white; font-size: 24px;
+        }
+        
+        .stat-value {
+            font-size: 36px; font-weight: 700;
+            color: #2c3e50; margin-bottom: 10px;
+        }
+        
+        .stat-label { color: #666; font-size: 16px; font-weight: 600; }
+        
+        .dashboard-panels {
+            display: grid; grid-template-columns: 2fr 1fr; gap: 20px;
+        }
+        
+        .panel {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .panel-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white; padding: 20px 30px;
+        }
+        
+        .panel-content { padding: 30px; }
+        
+        .map-container {
+            height: 400px; background: #f8f9fa; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            color: #666; font-size: 18px; text-align: center;
+        }
+        
+        .activity-log { max-height: 400px; overflow-y: auto; }
+        
+        .activity-item {
+            padding: 15px 0; border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        .activity-text { font-weight: 500; color: #2c3e50; }
+        .activity-time { color: #666; font-size: 12px; }
+        
+        .modal {
+            display: none; position: fixed; z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background: white; margin: 5% auto; padding: 40px;
+            border-radius: 20px; width: 90%; max-width: 500px;
+        }
+        
+        .modal h3 {
+            color: #2c3e50; font-size: 24px; margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        
+        .form-group label {
+            display: block; color: #666; font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px 15px; border: 2px solid #e9ecef;
+            border-radius: 10px; font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #ff6b35;
+        }
+        
+        .modal-actions { display: flex; gap: 15px; margin-top: 30px; }
+        
+        .btn {
+            flex: 1; padding: 12px 24px; border: none;
+            border-radius: 10px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+        }
+        
+        .btn-cancel { background: #6c757d; color: white; }
+        .btn:hover { transform: translateY(-2px); }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header { flex-direction: column; gap: 20px; text-align: center; }
+            .dashboard-panels { grid-template-columns: 1fr; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .pulse { animation: pulse 2s infinite; }
+        .tracking-active { background: linear-gradient(135deg, #e74c3c, #c0392b) !important; }
+    </style>
+    <link rel="stylesheet" href="../css/responsive-global.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">FC</div>
+                <div class="logo-text">
+                    <h1>FleetCabs</h1>
+                    <p>Company Manager</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <div style="font-weight: 600; color: #2c3e50;">Company Manager</div>
+                    <div style="font-size: 12px; color: #666;">Employee Transport</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Action Section -->
+        <div class="action-section">
+            <h2 class="section-title">🏢 Employee Transport Management</h2>
+            <div class="action-buttons">
+                <button class="action-btn driver" onclick="bookEmployee()">
+                    👥 Book Employee Ride
+                </button>
+                <button class="action-btn vehicle" onclick="scheduleTrip()">
+                    � Schedule Trip
+                </button>
+                <button class="action-btn tracking" onclick="toggleTracking()" id="trackingBtn">
+                    �️ Track Employees
+                </button>
+                <button class="action-btn company" onclick="viewRoutes()">
+                    �️ Manage Routes
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏢</div>
+                <div class="stat-value" id="totalCompanies">0</div>
+                <div class="stat-label">Registered Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-value" id="totalVehicles">0</div>
+                <div class="stat-label">Fleet Vehicles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👨‍💼</div>
+                <div class="stat-value" id="totalDrivers">0</div>
+                <div class="stat-label">Active Drivers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">₹2.4Cr</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Panels -->
+        <div class="dashboard-panels">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>🗺️ Live Fleet Tracking</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="map-container" id="mapContainer">
+                        <div>
+                            <div style="font-size: 48px; margin-bottom: 20px;">🗺️</div>
+                            <p><strong>Live Tracking Map</strong></p>
+                            <p style="color: #666; margin-top: 10px;">Click "Start Live Tracking" to begin monitoring</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>📊 System Activity</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="activity-log" id="activityLog">
+                        <div class="activity-item">
+                            <div class="activity-text">🚀 System initialized successfully</div>
+                            <div class="activity-time">Just now</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Company Modal -->
+    <div id="companyModal" class="modal">
+        <div class="modal-content">
+            <h3>🏢 Add New Company</h3>
+            <form id="companyForm">
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required placeholder="Enter company name">
+                </div>
+                <div class="form-group">
+                    <label>Contact Email</label>
+                    <input type="email" id="companyEmail" placeholder="company@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="companyPhone" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="companyAddress" placeholder="Company address">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-save">💾 Save Company</button>
+                    <button type="button" class="btn btn-cancel" onclick="closeModal('companyModal')">❌ Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Vehicle Modal -->
+    <div id="vehicleModal" class="modal">
+        <div class="modal-content">
+            <h3>🚗 Add New Vehicle</h3>
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label>Vehicle Number *</label>
+                    <input type="text" id="vehicleNumber" required placeholder="MH12AB1234">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Model</label>
+                    <input type="text" id="vehicleModel" placeholder="Toyota Innova">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Type</label>
+                    <select id="vehicleType">
+                        <option value="">Select Type</option>
+                        <option value="sedan">Sedan</option>
+                        <option value="suv">SUV</option>
+                        <option value="hatchback">Hatchback</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Assign to Company</label>
+                    <select id="vehicleCompany"></select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-save">💾 Save Vehicle</button>
+                    <button type="button" class="btn btn-cancel" onclick="closeModal('vehicleModal')">❌ Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Driver Modal -->
+    <div id="driverModal" class="modal">
+        <div class="modal-content">
+            <h3>👨‍💼 Add New Driver</h3>
+            <form id="driverForm">
+                <div class="form-group">
+                    <label>Driver Name *</label>
+                    <input type="text" id="driverName" required placeholder="Enter driver name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="driverPhone" required placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label>License Number</label>
+                    <input type="text" id="driverLicense" placeholder="DL number">
+                </div>
+                <div class="form-group">
+                    <label>Assign Vehicle</label>
+                    <select id="driverVehicle"></select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-save">💾 Save Driver</button>
+                    <button type="button" class="btn btn-cancel" onclick="closeModal('driverModal')">❌ Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage System
+        const STORAGE_KEY = 'fleetcabs_master_data';
+        let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            companies: [],
+            vehicles: [],
+            drivers: []
+        };
+
+        // Tracking Variables
+        let isTracking = false;
+        let trackingInterval = null;
+
+        // Initialize Dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCounters();
+            addActivity('🚀 Master Admin Dashboard loaded successfully');
+        });
+
+        // Update Statistics Counters
+        function updateCounters() {
+            document.getElementById('totalCompanies').textContent = appData.companies.length;
+            document.getElementById('totalVehicles').textContent = appData.vehicles.length;
+            document.getElementById('totalDrivers').textContent = appData.drivers.length;
+        }
+
+        // Activity Logger
+        function addActivity(message) {
+            const activityLog = document.getElementById('activityLog');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            const activityItem = document.createElement('div');
+            activityItem.className = 'activity-item';
+            activityItem.innerHTML = `
+                <div class="activity-text">${message}</div>
+                <div class="activity-time">${timestamp}</div>
+            `;
+            
+            activityLog.insertBefore(activityItem, activityLog.firstChild);
+            
+            // Keep only 10 recent activities
+            if (activityLog.children.length > 10) {
+                activityLog.removeChild(activityLog.lastChild);
+            }
+        }
+
+        // Modal Management Functions
+        function openAddCompany() {
+            document.getElementById('companyModal').style.display = 'block';
+        }
+
+        function openAddVehicle() {
+            populateCompanySelect();
+            document.getElementById('vehicleModal').style.display = 'block';
+        }
+
+        function openAddDriver() {
+            populateVehicleSelect();
+            document.getElementById('driverModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Populate Dropdown Options
+        function populateCompanySelect() {
+            const select = document.getElementById('vehicleCompany');
+            select.innerHTML = '<option value="">Select Company</option>';
+            appData.companies.forEach(company => {
+                const option = document.createElement('option');
+                option.value = company.id;
+                option.textContent = company.name;
+                select.appendChild(option);
+            });
+        }
+
+        function populateVehicleSelect() {
+            const select = document.getElementById('driverVehicle');
+            select.innerHTML = '<option value="">Select Vehicle</option>';
+            appData.vehicles.forEach(vehicle => {
+                const option = document.createElement('option');
+                option.value = vehicle.id;
+                option.textContent = `${vehicle.number} (${vehicle.model || 'Unknown Model'})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Form Submit Handlers
+        document.getElementById('companyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const company = {
+                id: 'comp_' + Date.now(),
+                name: document.getElementById('companyName').value,
+                email: document.getElementById('companyEmail').value,
+                phone: document.getElementById('companyPhone').value,
+                address: document.getElementById('companyAddress').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            appData.companies.push(company);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            
+            updateCounters();
+            addActivity(`🏢 New company added: ${company.name}`);
+            
+            closeModal('companyModal');
+            this.reset();
+            
+            alert(`✅ Company "${company.name}" added successfully!`);
+        });
+
+        document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const vehicle = {
+                id: 'veh_' + Date.now(),
+                number: document.getElementById('vehicleNumber').value,
+                model: document.getElementById('vehicleModel').value,
+                type: document.getElementById('vehicleType').value,
+                company: document.getElementById('vehicleCompany').value,
+                status: 'active',
+                location: {
+                    lat: 19.0760 + (Math.random() - 0.5) * 0.1,
+                    lng: 72.8777 + (Math.random() - 0.5) * 0.1
+                },
+                createdAt: new Date().toISOString()
+            };
+            
+            appData.vehicles.push(vehicle);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            
+            updateCounters();
+            addActivity(`🚗 New vehicle added: ${vehicle.number}`);
+            
+            closeModal('vehicleModal');
+            this.reset();
+            
+            alert(`✅ Vehicle "${vehicle.number}" added successfully!`);
+        });
+
+        document.getElementById('driverForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const driver = {
+                id: 'drv_' + Date.now(),
+                name: document.getElementById('driverName').value,
+                phone: document.getElementById('driverPhone').value,
+                license: document.getElementById('driverLicense').value,
+                vehicle: document.getElementById('driverVehicle').value,
+                status: 'available',
+                createdAt: new Date().toISOString()
+            };
+            
+            appData.drivers.push(driver);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            
+            updateCounters();
+            addActivity(`👨‍💼 New driver added: ${driver.name}`);
+            
+            closeModal('driverModal');
+            this.reset();
+            
+            alert(`✅ Driver "${driver.name}" added successfully!`);
+        });
+
+        // Live Tracking System
+        function toggleTracking() {
+            const btn = document.getElementById('trackingBtn');
+            const mapContainer = document.getElementById('mapContainer');
+            
+            if (isTracking) {
+                // Stop Tracking
+                isTracking = false;
+                if (trackingInterval) {
+                    clearInterval(trackingInterval);
+                    trackingInterval = null;
+                }
+                
+                btn.innerHTML = '🗺️ Start Live Tracking';
+                btn.classList.remove('tracking-active');
+                
+                mapContainer.innerHTML = `
+                    <div>
+                        <div style="font-size: 48px; margin-bottom: 20px;">🗺️</div>
+                        <p><strong>Live Tracking Map</strong></p>
+                        <p style="color: #666; margin-top: 10px;">Click "Start Live Tracking" to begin monitoring</p>
+                    </div>
+                `;
+                
+                addActivity('🛑 Live tracking stopped');
+            } else {
+                // Start Tracking
+                isTracking = true;
+                
+                btn.innerHTML = '🛑 Stop Tracking';
+                btn.classList.add('tracking-active');
+                
+                mapContainer.innerHTML = `
+                    <div style="text-align: center;">
+                        <div class="pulse" style="font-size: 48px; margin-bottom: 20px; color: #27ae60;">📍</div>
+                        <p><strong style="color: #27ae60;">LIVE TRACKING ACTIVE</strong></p>
+                        <p style="color: #666; margin-top: 10px;">Monitoring ${appData.vehicles.length} vehicles</p>
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(39, 174, 96, 0.1); border-radius: 10px;">
+                            <p style="font-size: 14px; color: #666;">Real-time GPS tracking simulation</p>
+                            <p style="font-size: 12px; color: #999;">Mumbai Metropolitan Area</p>
+                        </div>
+                    </div>
+                `;
+                
+                addActivity('🚀 Live tracking started');
+                
+                // Simulate vehicle movement every 3 seconds
+                trackingInterval = setInterval(() => {
+                    // Update vehicle positions
+                    appData.vehicles.forEach(vehicle => {
+                        if (vehicle.location) {
+                            vehicle.location.lat += (Math.random() - 0.5) * 0.002;
+                            vehicle.location.lng += (Math.random() - 0.5) * 0.002;
+                        }
+                    });
+                    
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                    addActivity(`📍 Updated positions for ${appData.vehicles.length} vehicles`);
+                }, 3000);
+            }
+        }
+
+        // Logout Function
+        function logout() {
+            if (confirm('🚪 Are you sure you want to logout?')) {
+                addActivity('👋 Master Admin logged out');
+                setTimeout(() => {
+                    window.location.href = '../login.html';
+                }, 1000);
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Company Manager Specific Functions
+        function bookEmployee() {
+            alert('� Employee Ride Booking\n\n• Select Employee\n• Choose Pickup Location\n• Set Destination\n• Schedule Time');
+            addActivity('👥 Employee ride booking initiated');
+        }
+
+        function scheduleTrip() {
+            alert('� Trip Scheduling\n\n• Daily Routes\n• Weekly Schedule\n• Special Events\n• Emergency Transport');
+            addActivity('🕐 Trip scheduling accessed');
+        }
+
+        function viewRoutes() {
+            alert('🛣️ Route Management\n\n• Office Routes\n• Home Pickup Points\n• Optimize Routes\n• Add New Routes');
+            addActivity('🛣️ Route management opened');
+        }
+
+        // Console Messages
+        console.log('� FleetCabs Company Manager Dashboard');
+        console.log('💻 Developed by: Saurabh Mishra');
+        console.log('✅ Employee Transport System Ready!');
+    </script>
+                <li>
+                    <a href="#live-tracking" onclick="showSection('live-tracking')">
+                        <i class="fas fa-map-marker-alt"></i> Live Tracking
+                    </a>
+                </li>
+                <li>
+                    <a href="#drivers" onclick="showSection('drivers')">
+                        <i class="fas fa-car"></i> Drivers
+                    </a>
+                </li>
+                <li>
+                    <a href="#passengers" onclick="showSection('passengers')">
+                        <i class="fas fa-users"></i> Passengers
+                    </a>
+                </li>
+                <li>
+                    <a href="#routes" onclick="showSection('routes')">
+                        <i class="fas fa-route"></i> Routes
+                    </a>
+                </li>
+                <li>
+                    <a href="#bookings" onclick="showSection('bookings')">
+                        <i class="fas fa-calendar-alt"></i> Bookings
+                    </a>
+                </li>
+                <li>
+                    <a href="#reports" onclick="showSection('reports')">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-details">
+                <h4 id="managerName">Rahul Sharma</h4>
+                <p>Company Manager</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="company-main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="dashboard-section active">
+            <div class="section-header">
+                <h1>Company Dashboard</h1>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalVehicles">12</h3>
+                        <p>Total Vehicles</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalEmployees">245</h3>
+                        <p>Total Employees</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeTrips">8</h3>
+                        <p>Active Trips</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedTrips">156</h3>
+                        <p>Completed Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="assignDriver()">
+                        <i class="fas fa-user-plus"></i>
+                        Assign Driver
+                    </button>
+                    <button class="action-btn" onclick="createRoute()">
+                        <i class="fas fa-plus"></i>
+                        Create Route
+                    </button>
+                    <button class="action-btn" onclick="viewLiveTracking()">
+                        <i class="fas fa-eye"></i>
+                        View All Vehicles
+                    </button>
+                    <button class="action-btn" onclick="generateReport()">
+                        <i class="fas fa-file-alt"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="todays-schedule">
+                <h2>Today's Schedule</h2>
+                <div class="schedule-list" id="scheduleList">
+                    <!-- Schedule items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Tracking Section -->
+        <section id="live-tracking" class="dashboard-section">
+            <div class="section-header">
+                <h1>Live Vehicle Tracking</h1>
+                <div class="tracking-controls">
+                    <button class="refresh-btn" onclick="refreshTracking()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="camera-btn" onclick="openLiveCameras()">
+                        <i class="fas fa-video"></i> Live Cameras
+                    </button>
+                    <button class="weather-btn" onclick="showWeatherIntegration()">
+                        <i class="fas fa-cloud-sun"></i> Weather
+                    </button>
+                </div>
+            </div>
+
+            <div class="tracking-container">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <h3>Live GPS Map</h3>
+                        <p>Real-time vehicle locations</p>
+                        <div class="vehicle-markers" id="liveVehicleMarkers">
+                            <!-- Vehicle markers will be populated -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vehicle-list">
+                    <h3>Vehicle Status</h3>
+                    <div class="vehicle-items" id="vehicleStatusList">
+                        <!-- Vehicle status items will be populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Route Optimization Section -->
+        <section id="ai-routes" class="dashboard-section ai-section">
+            <div class="section-header">
+                <h1>🤖 AI Route Optimization</h1>
+                <div class="ai-status">
+                    <div class="ai-indicator active">
+                        <div class="ai-pulse"></div>
+                        <span>AI Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-optimization-grid">
+                <div class="optimization-card">
+                    <div class="optimization-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Smart Route Analysis</h3>
+                    </div>
+                    <div class="optimization-stats">
+                        <div class="stat">
+                            <span class="value">24%</span>
+                            <span class="label">Fuel Saved</span>
+                        </div>
+                        <div class="stat">
+                            <span class="value">18min</span>
+                            <span class="label">Time Saved</span>
+                        </div>
+                        <div class="stat">
+                            <span class="value">95%</span>
+                            <span class="label">Efficiency</span>
+                        </div>
+                    </div>
+                    <button class="btn-ai" onclick="runAIOptimization()">
+                        <i class="fas fa-robot"></i> Run AI Analysis
+                    </button>
+                </div>
+
+                <div class="optimization-card">
+                    <div class="optimization-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Predictive Analytics</h3>
+                    </div>
+                    <div class="prediction-list">
+                        <div class="prediction-item">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Heavy traffic expected on Route A at 6 PM</span>
+                        </div>
+                        <div class="prediction-item">
+                            <i class="fas fa-cloud-rain"></i>
+                            <span>Rain forecast - 20% extra time needed</span>
+                        </div>
+                        <div class="prediction-item">
+                            <i class="fas fa-tools"></i>
+                            <span>Vehicle DL-01-AB-1234 needs service in 3 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-card weather-card">
+                    <div class="optimization-header">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h3>Weather Integration</h3>
+                    </div>
+                    <div class="weather-display">
+                        <div class="current-weather">
+                            <div class="weather-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="weather-info">
+                                <span class="temp">28°C</span>
+                                <span class="condition">Sunny</span>
+                                <span class="humidity">Humidity: 65%</span>
+                            </div>
+                        </div>
+                        <div class="weather-impact">
+                            <h4>Route Impact:</h4>
+                            <p>✅ Optimal driving conditions</p>
+                            <p>⚡ No weather delays expected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Rewards Section -->
+        <section id="rewards" class="dashboard-section rewards-section">
+            <div class="section-header">
+                <h1>🏆 Employee Rewards Program</h1>
+                <button class="rewards-settings-btn" onclick="openRewardsSettings()">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+
+            <div class="rewards-overview">
+                <div class="rewards-stats">
+                    <div class="reward-stat">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-info">
+                            <h3>1,247</h3>
+                            <p>Total Points Earned</p>
+                        </div>
+                    </div>
+                    <div class="reward-stat">
+                        <i class="fas fa-leaf"></i>
+                        <div class="stat-info">
+                            <h3>156 kg</h3>
+                            <p>CO₂ Saved</p>
+                        </div>
+                    </div>
+                    <div class="reward-stat">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3>89%</h3>
+                            <p>Participation Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard">
+                    <h3>🏅 Top Eco-Commuters</h3>
+                    <div class="leaderboard-list">
+                        <div class="leader-item gold">
+                            <div class="rank">1</div>
+                            <div class="employee-info">
+                                <span class="name">Rahul Sharma</span>
+                                <span class="points">245 points</span>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="leader-item silver">
+                            <div class="rank">2</div>
+                            <div class="employee-info">
+                                <span class="name">Priya Singh</span>
+                                <span class="points">198 points</span>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                        </div>
+                        <div class="leader-item bronze">
+                            <div class="rank">3</div>
+                            <div class="employee-info">
+                                <span class="name">Amit Kumar</span>
+                                <span class="points">167 points</span>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rewards-catalog">
+                    <h3>🎁 Available Rewards</h3>
+                    <div class="rewards-grid">
+                        <div class="reward-item">
+                            <i class="fas fa-coffee"></i>
+                            <h4>Free Coffee</h4>
+                            <p>50 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-gift"></i>
+                            <h4>Gift Voucher</h4>
+                            <p>200 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-car"></i>
+                            <h4>Free Ride</h4>
+                            <p>150 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-tree"></i>
+                            <h4>Plant a Tree</h4>
+                            <p>300 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drivers Section -->
+        <section id="drivers" class="dashboard-section">
+            <div class="section-header">
+                <h1>Driver Management</h1>
+                <button class="add-btn" onclick="addDriver()">
+                    <i class="fas fa-plus"></i> Add Driver
+                </button>
+            </div>
+
+            <div class="drivers-grid" id="driversGrid">
+                <!-- Driver cards will be populated -->
+            </div>
+        </section>
+
+        <!-- Passengers Section -->
+        <section id="passengers" class="dashboard-section">
+            <div class="section-header">
+                <h1>Passenger Management</h1>
+                <button class="add-btn" onclick="addPassenger()">
+                    <i class="fas fa-plus"></i> Add Employee
+                </button>
+            </div>
+
+            <div class="passengers-table">
+                <table id="passengersTable">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Pickup Location</th>
+                            <th>Route</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="passengersTableBody">
+                        <!-- Passenger rows will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Routes Section -->
+        <section id="routes" class="dashboard-section">
+            <div class="section-header">
+                <h1>Route Management</h1>
+                <button class="add-btn" onclick="createNewRoute()">
+                    <i class="fas fa-plus"></i> Create Route
+                </button>
+            </div>
+
+            <div class="routes-container" id="routesContainer">
+                <!-- Route cards will be populated -->
+            </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="bookings" class="dashboard-section">
+            <div class="section-header">
+                <h1>Booking Management</h1>
+                <div class="booking-filters">
+                    <select id="bookingStatusFilter">
+                        <option value="all">All Bookings</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bookings-table">
+                <table id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Employee</th>
+                            <th>Date/Time</th>
+                            <th>Route</th>
+                            <th>Driver</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <!-- Booking rows will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="dashboard-section">
+            <div class="section-header">
+                <h1>Reports & Analytics</h1>
+                <div class="report-controls">
+                    <select id="reportType">
+                        <option value="daily">Daily Report</option>
+                        <option value="weekly">Weekly Report</option>
+                        <option value="monthly">Monthly Report</option>
+                    </select>
+                    <button class="generate-btn" onclick="generateCompanyReport()">
+                        <i class="fas fa-chart-line"></i> Generate
+                    </button>
+                </div>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Trip Statistics</h3>
+                    <div class="report-chart" id="tripChart">
+                        <!-- Chart will be populated -->
+                    </div>
+                </div>
+                <div class="report-card">
+                    <h3>Employee Usage</h3>
+                    <div class="report-chart" id="usageChart">
+                        <!-- Chart will be populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-dashboard">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/company-dashboard.js"></script>
+</body>
+</html>

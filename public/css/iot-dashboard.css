@@ -1,0 +1,928 @@
+/* FleetCabs IoT Dashboard Styles */
+
+/* IoT Body Specific Styling */
+.iot-body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* IoT Header */
+.iot-header {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 152, 0, 0.3);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.iot-header .logo h2 {
+    color: #ff9800;
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.iot-header .logo span {
+    color: #00bcd4;
+    font-weight: 500;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Live Indicator */
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(244, 67, 54, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    border: 1px solid #f44336;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #f44336;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.live-indicator span {
+    color: #f44336;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Back Button */
+.btn-back {
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+}
+
+/* Main Dashboard */
+.iot-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Fleet Overview Section */
+.fleet-overview h2 {
+    color: #ff9800;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Vehicle Cards */
+.vehicle-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.vehicle-card.active {
+    border-color: #4caf50;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+}
+
+.vehicle-card.maintenance {
+    border-color: #ff9800;
+    box-shadow: 0 0 20px rgba(255, 152, 0, 0.3);
+}
+
+.vehicle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Vehicle Header */
+.vehicle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.vehicle-info h3 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.vehicle-type {
+    color: #b0bec5;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.vehicle-type.electric {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+/* Vehicle Status */
+.vehicle-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.vehicle-status.online {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    border: 1px solid #4caf50;
+}
+
+.vehicle-status.maintenance {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ff9800;
+    border: 1px solid #ff9800;
+}
+
+.vehicle-status i {
+    font-size: 0.7rem;
+}
+
+/* IoT Sensors */
+.iot-sensors {
+    margin-bottom: 1.5rem;
+}
+
+.sensor-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sensor-item {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.sensor-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ff9800;
+}
+
+.sensor-item.disabled {
+    opacity: 0.5;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.sensor-item i {
+    color: #ff9800;
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sensor-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.sensor-data .value {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.sensor-data .unit {
+    color: #b0bec5;
+    font-size: 0.8rem;
+    margin-top: 0.1rem;
+}
+
+/* Vehicle Location */
+.vehicle-location {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.vehicle-location i {
+    color: #ff9800;
+    width: 16px;
+    text-align: center;
+}
+
+.vehicle-location span {
+    flex: 1;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+}
+
+/* Track Button */
+.btn-track {
+    background: linear-gradient(45deg, #00bcd4, #0097a7);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-track:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
+}
+
+/* Predictive Alerts */
+.predictive-alerts {
+    margin-top: 1rem;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.alert.warning {
+    background: rgba(255, 152, 0, 0.15);
+    color: #ffb74d;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.alert.maintenance {
+    background: rgba(255, 152, 0, 0.15);
+    color: #ffb74d;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.alert.success {
+    background: rgba(76, 175, 80, 0.15);
+    color: #81c784;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.alert i {
+    font-size: 0.9rem;
+}
+
+/* Predictive Analytics Section */
+.predictive-analytics h2 {
+    color: #00bcd4;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Analytics Cards */
+.analytics-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 188, 212, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.analytics-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.2);
+}
+
+.analytics-card.ai-insights {
+    border-color: #9c27b0;
+    background: rgba(156, 39, 176, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.prediction-accuracy {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ai-badge {
+    background: rgba(156, 39, 176, 0.2);
+    color: #ba68c8;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Maintenance Timeline */
+.maintenance-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.timeline-item.urgent {
+    border-left-color: #f44336;
+    background: rgba(244, 67, 54, 0.1);
+}
+
+.timeline-item.warning {
+    border-left-color: #ff9800;
+    background: rgba(255, 152, 0, 0.1);
+}
+
+.timeline-item.normal {
+    border-left-color: #4caf50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.timeline-date {
+    color: #ff9800;
+    font-weight: 600;
+    font-size: 0.85rem;
+    min-width: 60px;
+}
+
+.timeline-content h4 {
+    color: #ffffff;
+    margin: 0 0 0.3rem 0;
+    font-size: 1rem;
+}
+
+.timeline-content p {
+    color: #b0bec5;
+    margin: 0 0 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.confidence {
+    color: #00bcd4;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Performance Metrics */
+.performance-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.metric-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.metric-data h4 {
+    color: #ffffff;
+    margin: 0 0 0.3rem 0;
+    font-size: 1rem;
+}
+
+.metric-value {
+    color: #00bcd4;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.metric-value span {
+    font-size: 0.9rem;
+    color: #b0bec5;
+    font-weight: 400;
+}
+
+.metric-change {
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    font-weight: 500;
+}
+
+.metric-change.positive {
+    color: #4caf50;
+}
+
+.metric-change.negative {
+    color: #f44336;
+}
+
+/* AI Insights */
+.insights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.insight-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.insight-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.insight-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.insight-icon.recommendation {
+    background: linear-gradient(45deg, #4caf50, #2e7d32);
+}
+
+.insight-icon.warning {
+    background: linear-gradient(45deg, #ff9800, #f57c00);
+}
+
+.insight-icon.success {
+    background: linear-gradient(45deg, #00bcd4, #0097a7);
+}
+
+.insight-content h4 {
+    color: #ffffff;
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+.insight-content p {
+    color: #b0bec5;
+    margin: 0 0 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.btn-insight {
+    background: linear-gradient(45deg, #9c27b0, #7b1fa2);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-insight:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(156, 39, 176, 0.4);
+}
+
+/* Environmental Impact Section */
+.environmental-impact h2 {
+    color: #4caf50;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.impact-card {
+    background: rgba(76, 175, 80, 0.05);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Carbon Circle */
+.carbon-circle {
+    margin-bottom: 2rem;
+}
+
+.circle-progress {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#4caf50 0deg 262.8deg, rgba(76, 175, 80, 0.1) 262.8deg 360deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+}
+
+.circle-progress::before {
+    content: '';
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.circle-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.circle-text .percent {
+    display: block;
+    color: #4caf50;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.circle-text .label {
+    color: #81c784;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Impact Stats */
+.impact-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat .value {
+    display: block;
+    color: #4caf50;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat .desc {
+    color: #81c784;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+/* Impact Timeline */
+.impact-timeline {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.impact-timeline h3 {
+    color: #4caf50;
+    margin: 0 0 1.5rem 0;
+    font-size: 1.2rem;
+}
+
+.progress-months {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.month-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.month-item .month {
+    color: #ffffff;
+    font-weight: 600;
+    min-width: 40px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(76, 175, 80, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #81c784);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.month-item .value {
+    color: #4caf50;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .iot-main {
+        padding: 1rem;
+    }
+    
+    .fleet-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .header-container {
+        padding: 0 1rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .header-controls {
+        gap: 1rem;
+    }
+    
+    .sensor-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .vehicle-location {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .btn-track {
+        align-self: flex-start;
+    }
+    
+    .insight-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .metric-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .fleet-overview h2,
+    .predictive-analytics h2,
+    .environmental-impact h2 {
+        font-size: 1.5rem;
+    }
+    
+    .vehicle-card {
+        padding: 1rem;
+    }
+    
+    .analytics-card {
+        padding: 1rem;
+    }
+    
+    .impact-card {
+        padding: 1rem;
+    }
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: calc(200px + 100%) 0; }
+}
+
+.loading {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff9800, #ff5722);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff5722, #e64a19);
+}
+
+/* Developer Credit for IoT Dashboard */
+.developer-credit-dashboard {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.85rem;
+    color: rgba(44, 62, 80, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.developer-credit-dashboard:hover {
+    color: #ff6b35;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    background: rgba(255, 107, 53, 0.05);
+}
+
+.developer-credit-dashboard .dev-text {
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.developer-credit-dashboard .dev-name {
+    font-weight: 600;
+    color: #ff6b35;
+    position: relative;
+    cursor: pointer;
+}
+
+.developer-credit-dashboard .dev-name::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: #ff6b35;
+    transition: width 0.3s ease;
+}
+
+.developer-credit-dashboard .dev-name:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .developer-credit-dashboard {
+        bottom: 10px;
+        right: 10px;
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+}

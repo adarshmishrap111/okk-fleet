@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="company-sidebar">
+        <div class="company-logo">
+            <h2>FleetCabs</h2>
+            <p id="companyName">Tech Solutions Pvt Ltd</p>
+        </div>
+        <nav class="company-nav">
+            <ul>
+                <li>
+                    <a href="#dashboard" onclick="showSection('dashboard')" class="active">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#live-tracking" onclick="showSection('live-tracking')">
+                        <i class="fas fa-map-marker-alt"></i> Live Tracking
+                    </a>
+                </li>
+                <li>
+                    <a href="#drivers" onclick="showSection('drivers')">
+                        <i class="fas fa-car"></i> Drivers
+                    </a>
+                </li>
+                <li>
+                    <a href="#passengers" onclick="showSection('passengers')">
+                        <i class="fas fa-users"></i> Passengers
+                    </a>
+                </li>
+                <li>
+                    <a href="#routes" onclick="showSection('routes')">
+                        <i class="fas fa-route"></i> Routes
+                    </a>
+                </li>
+                <li>
+                    <a href="#bookings" onclick="showSection('bookings')">
+                        <i class="fas fa-calendar-alt"></i> Bookings
+                    </a>
+                </li>
+                <li>
+                    <a href="#reports" onclick="showSection('reports')">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-details">
+                <h4 id="managerName">Rahul Sharma</h4>
+                <p>Company Manager</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="company-main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="dashboard-section active">
+            <div class="section-header">
+                <h1>Company Dashboard</h1>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalVehicles">12</h3>
+                        <p>Total Vehicles</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalEmployees">245</h3>
+                        <p>Total Employees</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeTrips">8</h3>
+                        <p>Active Trips</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedTrips">156</h3>
+                        <p>Completed Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="assignDriver()">
+                        <i class="fas fa-user-plus"></i>
+                        Assign Driver
+                    </button>
+                    <button class="action-btn" onclick="createRoute()">
+                        <i class="fas fa-plus"></i>
+                        Create Route
+                    </button>
+                    <button class="action-btn" onclick="viewLiveTracking()">
+                        <i class="fas fa-eye"></i>
+                        View All Vehicles
+                    </button>
+                    <button class="action-btn" onclick="generateReport()">
+                        <i class="fas fa-file-alt"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="todays-schedule">
+                <h2>Today's Schedule</h2>
+                <div class="schedule-list" id="scheduleList">
+                    <!-- Schedule items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Tracking Section -->
+        <section id="live-tracking" class="dashboard-section">
+            <div class="section-header">
+                <h1>Live Vehicle Tracking</h1>
+                <div class="tracking-controls">
+                    <button class="refresh-btn" onclick="refreshTracking()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="camera-btn" onclick="openLiveCameras()">
+                        <i class="fas fa-video"></i> Live Cameras
+                    </button>
+                    <button class="weather-btn" onclick="showWeatherIntegration()">
+                        <i class="fas fa-cloud-sun"></i> Weather
+                    </button>
+                </div>
+            </div>
+
+            <div class="tracking-container">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <h3>Live GPS Map</h3>
+                        <p>Real-time vehicle locations</p>
+                        <div class="vehicle-markers" id="liveVehicleMarkers">
+                            <!-- Vehicle markers will be populated -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vehicle-list">
+                    <h3>Vehicle Status</h3>
+                    <div class="vehicle-items" id="vehicleStatusList">
+                        <!-- Vehicle status items will be populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Route Optimization Section -->
+        <section id="ai-routes" class="dashboard-section ai-section">
+            <div class="section-header">
+                <h1>🤖 AI Route Optimization</h1>
+                <div class="ai-status">
+                    <div class="ai-indicator active">
+                        <div class="ai-pulse"></div>
+                        <span>AI Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-optimization-grid">
+                <div class="optimization-card">
+                    <div class="optimization-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Smart Route Analysis</h3>
+                    </div>
+                    <div class="optimization-stats">
+                        <div class="stat">
+                            <span class="value">24%</span>
+                            <span class="label">Fuel Saved</span>
+                        </div>
+                        <div class="stat">
+                            <span class="value">18min</span>
+                            <span class="label">Time Saved</span>
+                        </div>
+                        <div class="stat">
+                            <span class="value">95%</span>
+                            <span class="label">Efficiency</span>
+                        </div>
+                    </div>
+                    <button class="btn-ai" onclick="runAIOptimization()">
+                        <i class="fas fa-robot"></i> Run AI Analysis
+                    </button>
+                </div>
+
+                <div class="optimization-card">
+                    <div class="optimization-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Predictive Analytics</h3>
+                    </div>
+                    <div class="prediction-list">
+                        <div class="prediction-item">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Heavy traffic expected on Route A at 6 PM</span>
+                        </div>
+                        <div class="prediction-item">
+                            <i class="fas fa-cloud-rain"></i>
+                            <span>Rain forecast - 20% extra time needed</span>
+                        </div>
+                        <div class="prediction-item">
+                            <i class="fas fa-tools"></i>
+                            <span>Vehicle DL-01-AB-1234 needs service in 3 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-card weather-card">
+                    <div class="optimization-header">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h3>Weather Integration</h3>
+                    </div>
+                    <div class="weather-display">
+                        <div class="current-weather">
+                            <div class="weather-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="weather-info">
+                                <span class="temp">28°C</span>
+                                <span class="condition">Sunny</span>
+                                <span class="humidity">Humidity: 65%</span>
+                            </div>
+                        </div>
+                        <div class="weather-impact">
+                            <h4>Route Impact:</h4>
+                            <p>✅ Optimal driving conditions</p>
+                            <p>⚡ No weather delays expected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Rewards Section -->
+        <section id="rewards" class="dashboard-section rewards-section">
+            <div class="section-header">
+                <h1>🏆 Employee Rewards Program</h1>
+                <button class="rewards-settings-btn" onclick="openRewardsSettings()">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+
+            <div class="rewards-overview">
+                <div class="rewards-stats">
+                    <div class="reward-stat">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-info">
+                            <h3>1,247</h3>
+                            <p>Total Points Earned</p>
+                        </div>
+                    </div>
+                    <div class="reward-stat">
+                        <i class="fas fa-leaf"></i>
+                        <div class="stat-info">
+                            <h3>156 kg</h3>
+                            <p>CO₂ Saved</p>
+                        </div>
+                    </div>
+                    <div class="reward-stat">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3>89%</h3>
+                            <p>Participation Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard">
+                    <h3>🏅 Top Eco-Commuters</h3>
+                    <div class="leaderboard-list">
+                        <div class="leader-item gold">
+                            <div class="rank">1</div>
+                            <div class="employee-info">
+                                <span class="name">Rahul Sharma</span>
+                                <span class="points">245 points</span>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="leader-item silver">
+                            <div class="rank">2</div>
+                            <div class="employee-info">
+                                <span class="name">Priya Singh</span>
+                                <span class="points">198 points</span>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                        </div>
+                        <div class="leader-item bronze">
+                            <div class="rank">3</div>
+                            <div class="employee-info">
+                                <span class="name">Amit Kumar</span>
+                                <span class="points">167 points</span>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rewards-catalog">
+                    <h3>🎁 Available Rewards</h3>
+                    <div class="rewards-grid">
+                        <div class="reward-item">
+                            <i class="fas fa-coffee"></i>
+                            <h4>Free Coffee</h4>
+                            <p>50 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-gift"></i>
+                            <h4>Gift Voucher</h4>
+                            <p>200 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-car"></i>
+                            <h4>Free Ride</h4>
+                            <p>150 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                        <div class="reward-item">
+                            <i class="fas fa-tree"></i>
+                            <h4>Plant a Tree</h4>
+                            <p>300 points</p>
+                            <button class="redeem-btn">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drivers Section -->
+        <section id="drivers" class="dashboard-section">
+            <div class="section-header">
+                <h1>Driver Management</h1>
+                <button class="add-btn" onclick="addDriver()">
+                    <i class="fas fa-plus"></i> Add Driver
+                </button>
+            </div>
+
+            <div class="drivers-grid" id="driversGrid">
+                <!-- Driver cards will be populated -->
+            </div>
+        </section>
+
+        <!-- Passengers Section -->
+        <section id="passengers" class="dashboard-section">
+            <div class="section-header">
+                <h1>Passenger Management</h1>
+                <button class="add-btn" onclick="addPassenger()">
+                    <i class="fas fa-plus"></i> Add Employee
+                </button>
+            </div>
+
+            <div class="passengers-table">
+                <table id="passengersTable">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Pickup Location</th>
+                            <th>Route</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="passengersTableBody">
+                        <!-- Passenger rows will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Routes Section -->
+        <section id="routes" class="dashboard-section">
+            <div class="section-header">
+                <h1>Route Management</h1>
+                <button class="add-btn" onclick="createNewRoute()">
+                    <i class="fas fa-plus"></i> Create Route
+                </button>
+            </div>
+
+            <div class="routes-container" id="routesContainer">
+                <!-- Route cards will be populated -->
+            </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="bookings" class="dashboard-section">
+            <div class="section-header">
+                <h1>Booking Management</h1>
+                <div class="booking-filters">
+                    <select id="bookingStatusFilter">
+                        <option value="all">All Bookings</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bookings-table">
+                <table id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Employee</th>
+                            <th>Date/Time</th>
+                            <th>Route</th>
+                            <th>Driver</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <!-- Booking rows will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="dashboard-section">
+            <div class="section-header">
+                <h1>Reports & Analytics</h1>
+                <div class="report-controls">
+                    <select id="reportType">
+                        <option value="daily">Daily Report</option>
+                        <option value="weekly">Weekly Report</option>
+                        <option value="monthly">Monthly Report</option>
+                    </select>
+                    <button class="generate-btn" onclick="generateCompanyReport()">
+                        <i class="fas fa-chart-line"></i> Generate
+                    </button>
+                </div>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Trip Statistics</h3>
+                    <div class="report-chart" id="tripChart">
+                        <!-- Chart will be populated -->
+                    </div>
+                </div>
+                <div class="report-card">
+                    <h3>Employee Usage</h3>
+                    <div class="report-chart" id="usageChart">
+                        <!-- Chart will be populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-dashboard">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/company-dashboard.js"></script>
+</body>
+</html>

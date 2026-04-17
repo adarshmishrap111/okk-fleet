@@ -1,0 +1,116 @@
+/* Global fixes */
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important; /* Changed from center to stretch */
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.container {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+}
+
+/* Width handled in css/page-layout.css so sections can use max-width + margin: auto */
+section {
+    box-sizing: border-box;
+}
+
+/* Team section fixes */
+.team-slider-container {
+    max-width: 1000px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+}
+
+.team-slider {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.team-member {
+    padding: 2rem !important;
+}
+
+.team .member-image {
+    width: 220px !important;
+    height: 220px !important;
+    max-width: 100% !important;
+    border-radius: 15px !important;
+    border: 6px solid #ff6b35 !important;
+    background: white !important;
+    margin-bottom: 1rem !important;
+}
+
+.member-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    padding: 10px !important;
+}
+
+.team h2 {
+    text-align: center !important;
+    margin-bottom: 3rem !important;
+}
+
+/* Services section fixes */
+.services-grid {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)) !important;
+    gap: 2rem !important;
+    padding: 20px !important;
+}
+
+/* Features section fixes */
+.features-grid {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 2rem !important;
+    padding: 20px !important;
+}
+
+/* Testimonials section fixes */
+.testimonials-grid {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 2rem !important;
+    padding: 20px !important;
+}
+
+/* Navigation fixes */
+.navbar {
+    width: 100% !important;
+}
+
+.nav-container {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+}
+
+/* Hero section fixes */
+.hero {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.hero-content {
+    max-width: 1200px !important;
+    width: 100% !important;
+    text-align: center !important;
+    padding: 0 20px !important;
+}

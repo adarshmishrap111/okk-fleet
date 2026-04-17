@@ -1,0 +1,72 @@
+/* Center alignment fixes - REMOVED to fix mobile/responsive issues */
+
+/* Team row uses css/page-layout.css (.team-card .member-image) */
+.team-slider {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.team-card .member-image {
+    width: 220px !important;
+    max-width: 100% !important;
+    height: 220px !important;
+}
+
+.member-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important; /* Changed to contain to show full image */
+    padding: 10px !important; /* Added padding to prevent image from touching the border */
+}
+
+/* Service cards and other content alignment */
+.services-grid,
+.features-grid,
+.testimonials-grid {
+    width: 100% !important;
+}
+
+.service-card,
+.feature,
+.testimonial {
+    margin: 0 auto !important;
+}
+
+/* Sections width fix */
+.services,
+.features,
+.about,
+.team,
+.testimonials,
+.contact {
+    width: 100% !important;
+    max-width: 1200px !important;
+}
+
+/* Navigation width fix */
+.nav-container {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* Hero section fix */
+.hero-content {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+/* Banner fix */
+.banner-container {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* Footer fix */
+.footer .container {
+    width: 100% !important;
+    max-width: 1200px !important;
+}

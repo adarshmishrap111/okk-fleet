@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Login - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/responsive-global.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo">
+                <h2>FleetCabs</h2>
+                <p>Company Portal</p>
+            </div>
+        </div>
+        
+        <!-- Company Manager Login -->
+        <div class="login-section" id="companyLogin">
+            <div class="login-form-container">
+                <div class="login-tabs">
+                    <button class="tab-btn active" onclick="showTab('manager')">
+                        <i class="fas fa-user-tie"></i> Manager Login
+                    </button>
+                    <button class="tab-btn" onclick="showTab('driver')">
+                        <i class="fas fa-car"></i> Driver Login
+                    </button>
+                    <button class="tab-btn" onclick="showTab('passenger')">
+                        <i class="fas fa-users"></i> Passenger Login
+                    </button>
+                    <button class="tab-btn" onclick="showTab('admin')">
+                        <i class="fas fa-user-shield"></i> Master Admin
+                    </button>
+                </div>
+
+                <!-- Manager Login Form -->
+                <div class="tab-content active" id="manager-tab">
+                    <h3><i class="fas fa-building"></i> Company Manager Login</h3>
+                    <form id="managerLoginForm">
+                        <div class="form-group">
+                            <label for="companyId">Company ID</label>
+                            <input type="text" id="companyId" placeholder="Enter Company ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="managerEmail">Email</label>
+                            <input type="email" id="managerEmail" placeholder="manager@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="managerPassword">Password</label>
+                            <input type="password" id="managerPassword" placeholder="Enter Password" required>
+                        </div>
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i> Login as Manager
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Driver Login Form -->
+                <div class="tab-content" id="driver-tab">
+                    <h3><i class="fas fa-car"></i> Driver Login</h3>
+                    <form id="driverLoginForm">
+                        <div class="form-group">
+                            <label for="driverCode">Driver Code</label>
+                            <input type="text" id="driverCode" placeholder="Enter Driver Code" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="driverPassword">Password</label>
+                            <input type="password" id="driverPassword" placeholder="Enter Password" required>
+                        </div>
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i> Login as Driver
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Passenger Login Form -->
+                <div class="tab-content" id="passenger-tab">
+                    <h3><i class="fas fa-users"></i> Passenger Login</h3>
+                    <form id="passengerLoginForm">
+                        <div class="form-group">
+                            <label for="employeeId">Employee ID</label>
+                            <input type="text" id="employeeId" placeholder="Enter Employee ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengerEmail">Email</label>
+                            <input type="email" id="passengerEmail" placeholder="employee@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengerPassword">Password</label>
+                            <input type="password" id="passengerPassword" placeholder="Enter Password" required>
+                        </div>
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i> Login as Passenger
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Master Admin Login Form -->
+                <div class="tab-content" id="admin-tab">
+                    <h3><i class="fas fa-user-shield"></i> Master Admin Login</h3>
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label for="adminUsername">Admin Username</label>
+                            <input type="text" id="adminUsername" placeholder="Enter Admin Username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">Admin Password</label>
+                            <input type="password" id="adminPassword" placeholder="Enter Admin Password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="securityCode">Security Code</label>
+                            <input type="text" id="securityCode" placeholder="Enter Security Code" required>
+                        </div>
+                        <button type="submit" class="login-btn admin-btn">
+                            <i class="fas fa-crown"></i> Login as Master Admin
+                        </button>
+                    </form>
+                </div>
+
+                <div class="login-footer">
+                    <p>Need help? Contact: <a href="mailto:support@fleetcabs.com">support@fleetcabs.com</a></p>
+                    <div class="admin-link">
+                        <a href="dashboards/master-admin.html">
+                            <i class="fas fa-crown"></i> Master Admin Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="demo-credentials">
+                <h4><i class="fas fa-info-circle"></i> Demo Credentials</h4>
+                <div class="credential-box">
+                    <h5>Manager Login:</h5>
+                    <p>Company ID: TECH001</p>
+                    <p>Email: manager@techsolutions.com</p>
+                    <p>Password: manager123</p>
+                </div>
+                <div class="credential-box">
+                    <h5>Driver Login:</h5>
+                    <p>Driver Code: DR001</p>
+                    <p>Password: driver123</p>
+                </div>
+                <div class="credential-box">
+                    <h5>Passenger Login:</h5>
+                    <p>Employee ID: EMP001</p>
+                    <p>Email: john@techsolutions.com</p>
+                    <p>Password: pass123</p>
+                </div>
+                <div class="credential-box admin-creds">
+                    <h5>Master Admin Login:</h5>
+                    <p>Username: superadmin</p>
+                    <p>Password: admin123</p>
+                    <p>Security Code: FLEET2024</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-login">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

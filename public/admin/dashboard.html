@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-nav">
+            <div class="admin-logo">
+                <h2>FleetCabs <span>Admin</span></h2>
+            </div>
+            <div class="admin-user">
+                <span>Welcome, Admin</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <nav class="admin-menu">
+            <ul>
+                <li class="active">
+                    <a href="#dashboard" onclick="showSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#bookings" onclick="showSection('bookings')">
+                        <i class="fas fa-calendar-check"></i> Bookings
+                    </a>
+                </li>
+                <li>
+                    <a href="#vehicles" onclick="showSection('vehicles')">
+                        <i class="fas fa-car"></i> Vehicles
+                    </a>
+                </li>
+                <li>
+                    <a href="#drivers" onclick="showSection('drivers')">
+                        <i class="fas fa-user"></i> Drivers
+                    </a>
+                </li>
+                <li>
+                    <a href="#routes" onclick="showSection('routes')">
+                        <i class="fas fa-route"></i> Routes
+                    </a>
+                </li>
+                <li>
+                    <a href="#customers" onclick="showSection('customers')">
+                        <i class="fas fa-users"></i> Customers
+                    </a>
+                </li>
+                <li>
+                    <a href="#reports" onclick="showSection('reports')">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="admin-section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <div class="date-time">
+                    <span id="currentDateTime"></span>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Today's Bookings</h3>
+                        <p class="stat-number">45</p>
+                        <span class="stat-trend up">+12% from yesterday</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Active Vehicles</h3>
+                        <p class="stat-number">38/50</p>
+                        <span class="stat-trend">12 on maintenance</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Active Drivers</h3>
+                        <p class="stat-number">42/60</p>
+                        <span class="stat-trend">18 off duty</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Today's Revenue</h3>
+                        <p class="stat-number">₹25,450</p>
+                        <span class="stat-trend up">+8% from yesterday</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Tracking Map -->
+            <div class="dashboard-section">
+                <h2>Live Vehicle Tracking</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Live GPS tracking map would be integrated here</p>
+                        <div class="vehicle-markers">
+                            <div class="marker active">V-001 <span>On Route</span></div>
+                            <div class="marker active">V-003 <span>Pickup</span></div>
+                            <div class="marker inactive">V-007 <span>Maintenance</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="dashboard-section">
+                <h2>Recent Activities</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>New booking</strong> from TechCorp Solutions</p>
+                            <span class="activity-time">2 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Trip completed</strong> - Vehicle DL-01-AB-1234</p>
+                            <span class="activity-time">15 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Vehicle maintenance</strong> scheduled for DL-01-CD-5678</p>
+                            <span class="activity-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="bookings" class="admin-section">
+            <div class="section-header">
+                <h1>Bookings Management</h1>
+                <button class="btn-primary" onclick="openNewBookingModal()">
+                    <i class="fas fa-plus"></i> New Booking
+                </button>
+            </div>
+
+            <!-- Booking Filters -->
+            <div class="filters">
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <input type="date" id="dateFilter">
+                <input type="text" id="searchBooking" placeholder="Search by booking ID or customer">
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Pickup</th>
+                            <th>Drop-off</th>
+                            <th>Date & Time</th>
+                            <th>Vehicle</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td>SP20251001</td>
+                            <td>TechCorp Solutions</td>
+                            <td>Sector 18, Noida</td>
+                            <td>Cyber City, Gurgaon</td>
+                            <td>26/10/2025 09:00 AM</td>
+                            <td>DL-01-AB-1234</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                            <td>
+                                <button class="btn-sm btn-edit" onclick="editBooking('SP20251001')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-sm btn-track" onclick="trackBooking('SP20251001')">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SP20251002</td>
+                            <td>CallCenter Pro</td>
+                            <td>Connaught Place</td>
+                            <td>IT Park, Noida</td>
+                            <td>26/10/2025 10:30 AM</td>
+                            <td>DL-01-CD-5678</td>
+                            <td><span class="status ongoing">Ongoing</span></td>
+                            <td>
+                                <button class="btn-sm btn-edit" onclick="editBooking('SP20251002')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-sm btn-track" onclick="trackBooking('SP20251002')">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Vehicles Section -->
+        <section id="vehicles" class="admin-section">
+            <div class="section-header">
+                <h1>Vehicle Management</h1>
+                <button class="btn-primary" onclick="openNewVehicleModal()">
+                    <i class="fas fa-plus"></i> Add Vehicle
+                </button>
+            </div>
+
+            <div class="vehicles-grid">
+                <div class="vehicle-card">
+                    <div class="vehicle-status active"></div>
+                    <div class="vehicle-info">
+                        <h3>DL-01-AB-1234</h3>
+                        <p class="vehicle-type">Sedan (4 seater)</p>
+                        <p class="vehicle-driver">Driver: राम कुमार</p>
+                        <p class="vehicle-location">Current: Sector 18, Noida</p>
+                    </div>
+                    <div class="vehicle-actions">
+                        <button class="btn-sm btn-track" onclick="trackVehicle('DL-01-AB-1234')">
+                            <i class="fas fa-map-marker-alt"></i> Track
+                        </button>
+                        <button class="btn-sm btn-edit" onclick="editVehicle('DL-01-AB-1234')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-status maintenance"></div>
+                    <div class="vehicle-info">
+                        <h3>DL-01-CD-5678</h3>
+                        <p class="vehicle-type">SUV (7 seater)</p>
+                        <p class="vehicle-driver">Driver: श्याम सिंह</p>
+                        <p class="vehicle-location">Status: Under Maintenance</p>
+                    </div>
+                    <div class="vehicle-actions">
+                        <button class="btn-sm btn-edit" onclick="editVehicle('DL-01-CD-5678')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other sections would be added similarly -->
+    </main>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-dashboard">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

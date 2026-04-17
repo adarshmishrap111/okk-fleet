@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Dashboard - FleetCabs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/iot-dashboard.css">
+    <link rel="stylesheet" href="css/responsive-global.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="iot-body">
+    <!-- Header -->
+    <header class="iot-header">
+        <div class="header-container">
+            <div class="logo">
+                <h2>FleetCabs <span>IoT</span></h2>
+            </div>
+            <div class="header-controls">
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <span>LIVE</span>
+                </div>
+                <button class="btn-back" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="iot-main">
+        <!-- Vehicle Fleet Overview -->
+        <section class="fleet-overview">
+            <h2>🚗 Real-Time Fleet Monitoring</h2>
+            <div class="fleet-grid">
+                <!-- Vehicle Card 1 -->
+                <div class="vehicle-card active">
+                    <div class="vehicle-header">
+                        <div class="vehicle-info">
+                            <h3>DL-01-AB-1234</h3>
+                            <span class="vehicle-type">Sedan</span>
+                        </div>
+                        <div class="vehicle-status online">
+                            <i class="fas fa-circle"></i>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                    
+                    <div class="iot-sensors">
+                        <div class="sensor-row">
+                            <div class="sensor-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div class="sensor-data">
+                                    <span class="value">45</span>
+                                    <span class="unit">km/h</span>
+                                </div>
+                            </div>
+                            <div class="sensor-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div class="sensor-data">
+                                    <span class="value">68%</span>
+                                    <span class="unit">Fuel</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sensor-row">
+                            <div class="sensor-item">
+                                <i class="fas fa-thermometer-half"></i>
+                                <div class="sensor-data">
+                                    <span class="value">87°C</span>
+                                    <span class="unit">Engine</span>
+                                </div>
+                            </div>
+                            <div class="sensor-item">
+                                <i class="fas fa-battery-half"></i>
+                                <div class="sensor-data">
+                                    <span class="value">12.4V</span>
+                                    <span class="unit">Battery</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vehicle-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Sector 18, Noida</span>
+                        <button class="btn-track" onclick="trackVehicleIoT('DL-01-AB-1234')">
+                            <i class="fas fa-eye"></i> Track
+                        </button>
+                    </div>
+                    
+                    <div class="predictive-alerts">
+                        <div class="alert warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Service due in 2 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 2 -->
+                <div class="vehicle-card maintenance">
+                    <div class="vehicle-header">
+                        <div class="vehicle-info">
+                            <h3>DL-01-CD-5678</h3>
+                            <span class="vehicle-type">SUV</span>
+                        </div>
+                        <div class="vehicle-status maintenance">
+                            <i class="fas fa-wrench"></i>
+                            <span>Maintenance</span>
+                        </div>
+                    </div>
+                    
+                    <div class="iot-sensors">
+                        <div class="sensor-row">
+                            <div class="sensor-item disabled">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div class="sensor-data">
+                                    <span class="value">--</span>
+                                    <span class="unit">km/h</span>
+                                </div>
+                            </div>
+                            <div class="sensor-item">
+                                <i class="fas fa-gas-pump"></i>
+                                <div class="sensor-data">
+                                    <span class="value">45%</span>
+                                    <span class="unit">Fuel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vehicle-location">
+                        <i class="fas fa-tools"></i>
+                        <span>Service Center, Gurgaon</span>
+                    </div>
+                    
+                    <div class="predictive-alerts">
+                        <div class="alert maintenance">
+                            <i class="fas fa-tools"></i>
+                            <span>Under maintenance - ETA 4 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 3 -->
+                <div class="vehicle-card active">
+                    <div class="vehicle-header">
+                        <div class="vehicle-info">
+                            <h3>DL-01-EF-9012</h3>
+                            <span class="vehicle-type electric">Electric Bus</span>
+                        </div>
+                        <div class="vehicle-status online">
+                            <i class="fas fa-leaf"></i>
+                            <span>Eco Mode</span>
+                        </div>
+                    </div>
+                    
+                    <div class="iot-sensors">
+                        <div class="sensor-row">
+                            <div class="sensor-item">
+                                <i class="fas fa-bolt"></i>
+                                <div class="sensor-data">
+                                    <span class="value">78%</span>
+                                    <span class="unit">Battery</span>
+                                </div>
+                            </div>
+                            <div class="sensor-item">
+                                <i class="fas fa-leaf"></i>
+                                <div class="sensor-data">
+                                    <span class="value">0g</span>
+                                    <span class="unit">CO₂/km</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sensor-row">
+                            <div class="sensor-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div class="sensor-data">
+                                    <span class="value">38</span>
+                                    <span class="unit">km/h</span>
+                                </div>
+                            </div>
+                            <div class="sensor-item">
+                                <i class="fas fa-users"></i>
+                                <div class="sensor-data">
+                                    <span class="value">12/18</span>
+                                    <span class="unit">Passengers</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vehicle-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>IT Park, Noida</span>
+                        <button class="btn-track" onclick="trackVehicleIoT('DL-01-EF-9012')">
+                            <i class="fas fa-eye"></i> Track
+                        </button>
+                    </div>
+                    
+                    <div class="predictive-alerts">
+                        <div class="alert success">
+                            <i class="fas fa-check-circle"></i>
+                            <span>All systems optimal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictive Analytics -->
+        <section class="predictive-analytics">
+            <h2>🔮 Predictive Maintenance & Analytics</h2>
+            <div class="analytics-grid">
+                <!-- Maintenance Predictions -->
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>🔧 Maintenance Predictions</h3>
+                        <div class="prediction-accuracy">
+                            <span>95% Accuracy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="maintenance-timeline">
+                        <div class="timeline-item urgent">
+                            <div class="timeline-date">Today</div>
+                            <div class="timeline-content">
+                                <h4>DL-01-AB-1234</h4>
+                                <p>Oil change required</p>
+                                <div class="confidence">Confidence: 92%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item warning">
+                            <div class="timeline-date">+2 Days</div>
+                            <div class="timeline-content">
+                                <h4>DL-01-EF-9012</h4>
+                                <p>Battery health check</p>
+                                <div class="confidence">Confidence: 87%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item normal">
+                            <div class="timeline-date">+1 Week</div>
+                            <div class="timeline-content">
+                                <h4>DL-01-GH-3456</h4>
+                                <p>Tire rotation needed</p>
+                                <div class="confidence">Confidence: 78%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics -->
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>📊 Performance Analytics</h3>
+                    </div>
+                    
+                    <div class="performance-metrics">
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-gas-pump"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h4>Fuel Efficiency</h4>
+                                <div class="metric-value">14.5 <span>km/l</span></div>
+                                <div class="metric-change positive">+2.1% vs last month</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h4>Uptime</h4>
+                                <div class="metric-value">96.8<span>%</span></div>
+                                <div class="metric-change positive">+1.2% vs last month</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h4>Carbon Savings</h4>
+                                <div class="metric-value">245<span>kg CO₂</span></div>
+                                <div class="metric-change positive">+15% vs last month</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="analytics-card ai-insights">
+                    <div class="card-header">
+                        <h3>🤖 AI Insights</h3>
+                        <div class="ai-badge">
+                            <i class="fas fa-brain"></i>
+                            <span>AI Powered</span>
+                        </div>
+                    </div>
+                    
+                    <div class="insights-list">
+                        <div class="insight-item">
+                            <div class="insight-icon recommendation">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Route Optimization</h4>
+                                <p>Route A से Route B switch करने से daily 15% fuel saving होगी।</p>
+                                <button class="btn-insight">Apply Suggestion</button>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <div class="insight-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Weather Impact</h4>
+                                <p>Tomorrow's rain के लिए 20% extra travel time plan करें।</p>
+                                <button class="btn-insight">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-item">
+                            <div class="insight-icon success">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Performance Boost</h4>
+                                <p>Driver training program से 12% efficiency improvement।</p>
+                                <button class="btn-insight">Schedule Training</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Environmental Impact -->
+        <section class="environmental-impact">
+            <h2>🌱 Environmental Impact Dashboard</h2>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-visual">
+                        <div class="carbon-circle">
+                            <div class="circle-progress" data-percent="73">
+                                <div class="circle-text">
+                                    <span class="percent">73%</span>
+                                    <span class="label">Carbon Reduced</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="impact-stats">
+                        <div class="stat">
+                            <span class="value">2.4 tons</span>
+                            <span class="desc">CO₂ Saved This Month</span>
+                        </div>
+                        <div class="stat">
+                            <span class="value">15 Trees</span>
+                            <span class="desc">Equivalent Planted</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="impact-timeline">
+                    <h3>Monthly Environmental Progress</h3>
+                    <div class="progress-months">
+                        <div class="month-item">
+                            <span class="month">Jan</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                            <span class="value">1.8t</span>
+                        </div>
+                        <div class="month-item">
+                            <span class="month">Feb</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 78%"></div>
+                            </div>
+                            <span class="value">2.1t</span>
+                        </div>
+                        <div class="month-item">
+                            <span class="month">Mar</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 90%"></div>
+                            </div>
+                            <span class="value">2.4t</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Developer Credit -->
+    <div class="developer-credit-dashboard">
+        <span class="dev-text">Crafted with <i class="fas fa-heart" style="color: #ff6b35;"></i> by</span>
+        <span class="dev-name">Saurabh Mishra</span>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/iot-dashboard.js"></script>
+</body>
+</html>

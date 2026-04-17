@@ -1,0 +1,85 @@
+# Ignore node_modules
+node_modules/
+
+# Ignore logs
+logs/*.log
+logs/*.txt
+
+# Ignore uploads (user-generated content)
+uploads/*
+!uploads/README.md
+
+# Ignore environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Ignore database dumps and backups
+*.sql.backup
+backup_*.sql
+*.dump
+
+# Ignore OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ignore IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Ignore coverage directory used by tools like istanbul
+coverage/
+
+# Ignore nyc test coverage
+.nyc_output
+
+# Ignore npm debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore runtime data
+*.tgz
+
+# Ignore Optional npm cache directory
+.npm
+
+# Ignore Optional eslint cache
+.eslintcache
+
+# Ignore output of 'npm pack'
+*.tgz
+
+# Ignore Yarn Integrity file
+.yarn-integrity
+
+# Ignore temporary folders
+tmp/
+temp/
+
+# Ignore SSL certificates
+*.pem
+*.key
+*.crt
+
+# Ignore session files
+sessions/
+
+# Ignore Redis dump file
+dump.rdb
